@@ -428,23 +428,24 @@ const MASTHEADS = [
   }
 }
 
-// Custom cursor: a pencil, with a small tag that names the action over anything clickable (mouse only)
+// Custom cursor: a slim ink pencil. Over anything clickable, a hand-drawn circle loops around it,
+// like circling a hit in a clip book, and a small tag names the action. Mouse only.
 {
   const fine = window.matchMedia('(pointer: fine) and (hover: hover)');
   if (fine.matches) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cur = document.createElement('div');
     cur.className = 'cursor';
     cur.setAttribute('aria-hidden', 'true');
     cur.innerHTML = `
+      <svg class="ring" width="10" height="10"><path pathLength="1"/></svg>
       <span class="pencil">
-        <svg viewBox="0 0 36 36" width="48" height="48">
-          <g transform="translate(1.5 1.5) rotate(45)" stroke="#11110f" stroke-width=".8" stroke-linejoin="round">
-            <polygon points="4,-1.5 11,-4.5 11,4.5 4,1.5" fill="#f1dcb8"/>
-            <polygon points="0,0 4,-1.5 4,1.5" fill="#11110f"/>
-            <rect x="11" y="-4.5" width="22" height="9" fill="#f5c242"/>
-            <rect x="11" y="-1.4" width="22" height="2.8" fill="#e3ab25" stroke="none"/>
-            <rect x="33" y="-4.5" width="4" height="9" fill="#c9c9c4"/>
-            <rect x="37" y="-4.5" width="5" height="9" rx="1.6" fill="#ee9b93"/>
+        <svg viewBox="0 0 36 36" width="40" height="40">
+          <g transform="translate(1.5 1.5) rotate(45)" stroke-linejoin="round">
+            <polygon points="0,0 4,-1.3 4,1.3" fill="#11110f"/>
+            <polygon points="4,-1.3 10,-3.2 10,3.2 4,1.3" fill="#f4f1e9" stroke="#11110f" stroke-width=".7"/>
+            <rect x="10" y="-3.2" width="26" height="6.4" fill="#11110f" stroke="#f4f1e9" stroke-width=".7"/>
+            <rect x="36" y="-3.2" width="3.4" height="6.4" fill="#1747e8" stroke="#f4f1e9" stroke-width=".7"/>
           </g>
         </svg>
       </span>
@@ -453,6 +454,8 @@ const MASTHEADS = [
     document.documentElement.classList.add('has-cursor');
     const pencil = cur.querySelector('.pencil');
     const tag = cur.querySelector('.cursor-tag');
+    const ring = cur.querySelector('.ring');
+    const path = ring.querySelector('path');
     const LABELS = [
       ['.clip, .mast, .story-tile, .headline-tile, .case-links a, .writing-actions a', 'Read'],
       ['.board', 'Open'],
@@ -464,6 +467,45 @@ const MASTHEADS = [
       ['a[href^="#"]', 'Go'],
       ['a, button', 'Open']
     ];
+    let target = null;
+
+    // A loose, slightly overshooting loop, like a pen circling a headline
+    const loop = (w, h) => {
+      const cx = w / 2, cy = h / 2, rx = w / 2 - 4, ry = h / 2 - 4, pts = [];
+      const start = -2.4 + Math.random() * 0.6, turns = Math.PI * 2 + 0.55, n = 26;
+      for (let i = 0; i <= n; i++) {
+        const t = start + (turns * i) / n;
+        const wob = 1 + (Math.sin(i * 1.7) * 0.025) + (i / n) * 0.05;
+        pts.push([cx + Math.cos(t) * rx * wob, cy + Math.sin(t) * ry * wob]);
+      }
+      let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d;
+    };
+
+    const tone = el => el.closest('.hero, .contact') ? 'light' : el.closest('.coverage, .bigboard') ? 'soft' : 'blue';
+
+    function place(el, fresh) {
+      const r = el.getBoundingClientRect();
+      const pad = Math.max(10, Math.min(r.width, r.height) * 0.12);
+      const w = r.width + pad * 2, h = r.height + pad * 2;
+      ring.style.transform = `translate(${r.left - pad}px, ${r.top - pad}px)`;
+      if (fresh) {
+        ring.setAttribute('width', w); ring.setAttribute('height', h);
+        ring.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        path.setAttribute('d', loop(w, h));
+        ring.dataset.tone = tone(el);
+        ring.style.setProperty('--tilt', `${(Math.random() * 4 - 2).toFixed(1)}deg`);
+        ring.classList.remove('draw'); void ring.getBoundingClientRect();
+        ring.classList.add(still ? 'shown' : 'draw');
+      }
+    }
+
     addEventListener('pointermove', e => {
       const t = `translate(${e.clientX}px, ${e.clientY}px)`;
       pencil.style.transform = t;
@@ -473,9 +515,16 @@ const MASTHEADS = [
     document.addEventListener('pointerleave', () => cur.classList.remove('on'));
     document.addEventListener('pointerover', e => {
       const hit = LABELS.find(([sel]) => e.target.closest(sel));
+      const el = hit ? e.target.closest(hit[0]) : null;
       cur.classList.toggle('active', !!hit);
       if (hit) tag.textContent = hit[1];
+      if (el !== target) {
+        target = el;
+        ring.classList.remove('draw', 'shown');
+        if (el) place(el, true);
+      }
     });
+    addEventListener('scroll', () => { if (target) place(target, false); }, { passive: true });
     addEventListener('pointerdown', () => cur.classList.add('press'));
     addEventListener('pointerup', () => cur.classList.remove('press'));
   }

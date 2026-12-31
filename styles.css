@@ -290,13 +290,21 @@ footer{display:flex;justify-content:space-between;padding:2rem 4vw;font-size:.85
   footer{flex-direction:column;gap:.5rem}
 }
 
-/* Custom cursor: a pencil (mouse only) */
+/* Custom cursor: slim pencil + hand-drawn circle (mouse only) */
 .has-cursor,.has-cursor *{cursor:none!important}
 .cursor{position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:0;transition:opacity .2s}
 .cursor.on{opacity:1}
-.pencil,.cursor-tag{position:fixed;left:0;top:0;will-change:transform}
-.pencil svg{display:block;transform-origin:2px 2px;transition:transform .25s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25))}
-.cursor.active .pencil svg{transform:rotate(-14deg)}
-.cursor.press .pencil svg{transform:rotate(-14deg) translate(-1.5px,-1.5px) scale(.9)}
-.cursor-tag{margin:42px 0 0 30px;background:var(--ink);color:var(--paper);border:1px solid rgba(244,241,233,.5);font:600 .76rem/1 var(--sans);padding:.42rem .55rem;white-space:nowrap;opacity:0;transition:opacity .18s}
+.pencil,.cursor-tag,.ring{position:fixed;left:0;top:0;will-change:transform}
+.pencil svg{display:block;transform-origin:2px 2px;transition:transform .25s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.25))}
+.cursor.active .pencil svg{transform:rotate(-12deg)}
+.cursor.press .pencil svg{transform:rotate(-12deg) translate(-1.5px,-1.5px) scale(.9)}
+.cursor-tag{margin:36px 0 0 26px;background:var(--ink);color:var(--paper);border:1px solid rgba(244,241,233,.5);font:600 .76rem/1 var(--sans);padding:.42rem .55rem;white-space:nowrap;opacity:0;transition:opacity .18s}
 .cursor.active .cursor-tag{opacity:1}
+.ring{overflow:visible;opacity:0;transition:opacity .2s}
+.ring path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ring[data-tone=light] path{stroke:#fff}
+.ring[data-tone=soft] path{stroke:#8ea7ff}
+.ring.draw,.ring.shown{opacity:1}
+.ring.draw path{animation:circle .5s cubic-bezier(.4,.1,.2,1) forwards}
+.ring.shown path{stroke-dashoffset:0}
+@keyframes circle{to{stroke-dashoffset:0}}
