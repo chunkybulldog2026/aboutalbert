@@ -94,12 +94,12 @@ const CASES = [
     title: 'Making a new port CEO a go-to voice on trade, tariffs and the economy',
     copy: 'Secured 71 media briefings for CEO Dr. Noel Hacegaba in his first year, including 10 interviews at the World Economic Forum in Davos and New York briefings with AP, Bloomberg, Reuters, The New York Times and The Wall Street Journal.',
     tiles: [
-      { outlet: 'Bloomberg TV', headline: 'Port of Long Beach CEO Hacegaba speaks to BTV at Davos', url: 'https://www.bloomberg.com/news/videos/2026-01-22/port-of-long-beach-ceo-hacegaba-speaks-to-btv-at-davos-video', verb: 'Watch' },
-      { outlet: 'Reuters', headline: 'New trade map takes shape in Davos as world adjusts to Trump tariffs', url: 'https://www.reuters.com/world/americas/new-trade-map-takes-shape-davos-world-adjusts-trump-tariffs-2026-01-22/' }
+      { img: 'story-polb-bloomberg.jpg', outlet: 'Bloomberg', url: 'https://www.bloomberg.com/news/articles/2026-01-15/port-of-long-beach-had-record-year-in-2025-despite-trade-turmoil' },
+      { img: 'story-polb-semafor.jpg', outlet: 'Semafor', url: 'https://www.semafor.com/article/02/20/2026/why-the-port-of-long-beach-is-betting-that-us-imports-will-continue-to-grow' }
     ],
     metrics: [['71', 'CEO media briefings'], ['51', 'stories from 10 Davos interviews'], ['383', 'placements from monthly economic briefings'], ['39', 'stories from one LA Times exclusive']],
     notes: ['Supply Chain Insight: pitched the Port’s monthly media briefings, where the CEO and guests from the National Retail Federation and Harbor Trucking Association explain how tariffs and trade hit businesses and shoppers. Results included an AP story in 38 outlets and an NPR Marketplace interview aired 122 times on 60 stations.'],
-    links: [['Bloomberg', 'https://www.bloomberg.com/news/articles/2026-01-15/port-of-long-beach-had-record-year-in-2025-despite-trade-turmoil'], ['Los Angeles Times', 'https://www.latimes.com/business/story/2026-08-05/port-of-long-beach-buys-downtown-office-tower-as-vacancies-surge'], ['Semafor', 'https://www.semafor.com/article/02/20/2026/why-the-port-of-long-beach-is-betting-that-us-imports-will-continue-to-grow'], ['NPR Marketplace', 'https://www.marketplace.org/story/2026/10/19/ports-see-tsunami-of-imports-thank-to-tariff-geopolitical-uncertainty']]
+    links: [['Bloomberg TV', 'https://www.bloomberg.com/news/videos/2026-01-22/port-of-long-beach-ceo-hacegaba-speaks-to-btv-at-davos-video'], ['Los Angeles Times', 'https://www.latimes.com/business/story/2026-08-05/port-of-long-beach-buys-downtown-office-tower-as-vacancies-surge'], ['NPR Marketplace', 'https://www.marketplace.org/story/2026/10/19/ports-see-tsunami-of-imports-thank-to-tariff-geopolitical-uncertainty']]
   },
   {
     id: 'tsk', sectors: ['sports'], name: 'Texas Super Kings', line: 'Major League Cricket season campaign',
@@ -107,7 +107,7 @@ const CASES = [
     title: 'Putting a Dallas–Fort Worth cricket team on the national sports map in one season',
     copy: 'Led a two-month season campaign for the Major League Cricket franchise: five announcements, eight media briefings with players and ownership, a North Texas Food Bank activation that ran on local TV and a Forbes feature.',
     tiles: [
-      { outlet: 'Forbes', headline: 'The most valuable skill in American cricket has nothing to do with cricket', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/' },
+      { img: 'story-tsk-forbes.jpg', outlet: 'Forbes', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/' },
       { outlet: 'Yahoo Sports', headline: 'The Forbes feature, republished for Yahoo Sports readers', url: 'https://sports.yahoo.com/articles/most-valuable-skill-american-cricket-002428085.html' }
     ],
     metrics: [['1,100+', 'earned placements'], ['8.68B', 'total reach'], ['$80.2M', 'advertising value equivalency'], ['57', 'Dallas–Fort Worth TV segments']],
@@ -131,7 +131,7 @@ const CASES = [
     title: 'Bringing cricket to American viewers, from the T20 World Cup to Prime Video',
     copy: 'Media relations for North America’s cricket network around the 2024 T20 World Cup, when the U.S. team upset Pakistan, the Willow Sports FAST channel and the network’s launch on Prime Video.',
     tiles: [
-      { outlet: 'CNBC', headline: 'U.S. national cricket team wins upset against Pakistan in Cricket World Cup', url: 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html', verb: 'Watch' },
+      { img: 'story-willow-cnbc.jpg', outlet: 'CNBC', url: 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html' },
       { outlet: 'New York Post', headline: 'Bowled over: YES to televise seven Major League Cricket matches', url: 'https://nypost.com/2024/06/13/media/bowled-over-yes-to-televise-seven-major-league-cricket-matches/' }
     ],
     metrics: [['259', 'stories around the 2024 T20 World Cup'], ['56', 'stories for the FAST channel and Prime Video launches']],
@@ -178,18 +178,18 @@ const CASES = [
 // Clip wall: real story screenshots. x/y in % of the hero, w in vw, r in degrees.
 const CLIPS = [
   { img: 'story-search-bi.jpg', outlet: 'Business Insider', note: 'Search.com · 96 stories', url: 'https://www.businessinsider.com/chrome-buyers-web-browser-google-antitrust-case-search-perplexity-yahoo-2025-8', x: 63, y: 5, w: 23, r: -3, z: 2 },
-  { outlet: 'Bloomberg', headline: 'Port of Long Beach had record year in 2025 despite trade turmoil', note: 'Port of Long Beach · 71 CEO briefings', url: 'https://www.bloomberg.com/news/articles/2026-01-15/port-of-long-beach-had-record-year-in-2025-despite-trade-turmoil', x: 84, y: 3, w: 18, r: 4, z: 1 },
+  { img: 'story-polb-bloomberg.jpg', outlet: 'Bloomberg', note: 'Port of Long Beach · 71 CEO briefings', url: 'https://www.bloomberg.com/news/articles/2026-01-15/port-of-long-beach-had-record-year-in-2025-despite-trade-turmoil', x: 84, y: 3, w: 18, r: 4, z: 1 },
   { img: 'story-impossible-vb.jpg', outlet: 'VentureBeat', note: 'Impossible Cloud · 26 briefings', url: 'https://venturebeat.com/business/impossible-cloud-raises-7-6m-to-decentralize-cloud-services-with-web3/', x: 66, y: 40, w: 20, r: 2, z: 3 },
-  { outlet: 'CNBC', headline: 'U.S. national cricket team wins upset against Pakistan in Cricket World Cup', note: 'Willow · 259 World Cup stories', url: 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html', x: 85, y: 37, w: 17, r: -5, z: 2 },
+  { img: 'story-willow-cnbc.jpg', outlet: 'CNBC', note: 'Willow · 259 World Cup stories', url: 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html', x: 85, y: 37, w: 17, r: -5, z: 2 },
   { img: 'story-longgame-wsj.jpg', outlet: 'The Wall Street Journal', note: 'Willow · The Long Game', url: 'https://www.wsj.com/arts-culture/television/the-long-game-saurabh-netravalkar-between-two-worlds-review-an-education-in-cricket-e9977129', x: 70, y: 70, w: 20, r: -2, z: 2 },
   { img: 'story-longgame-forbes.jpg', outlet: 'Forbes', note: 'Willow · The Long Game', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/06/08/the-software-engineer-who-stunned-the-cricket-world-runs-on-a-different-operating-system/', x: 47, y: 74, w: 17, r: 5, z: 1 },
-  { outlet: 'Reuters', headline: 'Netravalkar juggles tech job while chasing Olympic dream', note: 'Willow · The Long Game', url: 'https://www.reuters.com/sports/cricket/netravalkar-juggles-tech-job-while-chasing-olympic-dream-2026-06-08/', x: 35, y: 1, w: 15, r: 5, z: 1 },
-  { outlet: 'Semafor', headline: 'Why the Port of Long Beach is betting that US imports will continue to grow', note: 'Port of Long Beach', url: 'https://www.semafor.com/article/02/20/2026/why-the-port-of-long-beach-is-betting-that-us-imports-will-continue-to-grow', x: 89, y: 71, w: 14, r: 4, z: 1 },
+  { img: 'story-longgame-reuters.jpg', outlet: 'Reuters', note: 'Willow · The Long Game', url: 'https://www.reuters.com/sports/cricket/netravalkar-juggles-tech-job-while-chasing-olympic-dream-2026-06-08/', x: 35, y: 1, w: 15, r: 5, z: 1 },
+  { img: 'story-polb-semafor.jpg', outlet: 'Semafor', note: 'Port of Long Beach', url: 'https://www.semafor.com/article/02/20/2026/why-the-port-of-long-beach-is-betting-that-us-imports-will-continue-to-grow', x: 89, y: 71, w: 14, r: 4, z: 1 },
   { img: 'story-utah-espn.jpg', outlet: 'ESPN', note: 'Utah 360° · 522 stories', url: 'https://www.espn.com/college-sports/story/_/id/38575432/utah-utes-football-receive-trucks-nil-partnership', x: -3, y: 72, w: 17, r: -6, z: 1 },
   { img: 'story-curacao-cbs.jpg', outlet: 'CBS News Los Angeles', note: 'Curacao · 6+ TV interviews', url: 'https://www.cbsnews.com/losangeles/video/curacao-launches-free-program-to-help-residents-affected-by-immigration-sweeps/', x: 14, y: 82, w: 15, r: 4, z: 2 },
   { img: 'story-utah-usatoday.jpg', outlet: 'USA Today', note: 'Utah 360° · PRSA-LA PRISM Award', url: 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/', x: 31, y: 84, w: 14, r: -3, z: 1 },
   { img: 'story-odwalla-axios.jpg', outlet: 'Axios', note: 'Odwalla · Expo West interview', url: 'https://www.axios.com/pro/retail-deals/2025/03/18/odwalla-juice-smoothie-relaunch-coca-cola-jumex', x: -5, y: 30, w: 14, r: 5, z: 1 },
-  { outlet: 'Forbes', headline: 'The most valuable skill in American cricket has nothing to do with cricket', note: 'Texas Super Kings · 1,100+ stories', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/', x: 15, y: 2, w: 15, r: -4, z: 1 },
+  { img: 'story-tsk-forbes.jpg', outlet: 'Forbes', note: 'Texas Super Kings · 1,100+ stories', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/', x: 15, y: 2, w: 15, r: -4, z: 1 },
   { img: 'story-curacao-nbc.jpg', outlet: 'NBC Los Angeles', note: 'Curacao · debt relief', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084', x: 94, y: 18, w: 12, r: -8, z: 1 }
 ];
 
@@ -233,8 +233,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const BOARDS = [
       { id: 'tech', label: 'Tech', thumbs: ['story-search-bi.jpg', 'story-impossible-vb.jpg'], r: -2 },
-      { id: 'public', label: 'Public affairs', thumbs: ['story-curacao-cbs.jpg', 'story-curacao-nbc.jpg'], r: 1.5 },
-      { id: 'sports', label: 'Sports & entertainment', thumbs: ['story-longgame-wsj.jpg', 'story-utah-espn.jpg'], r: -1 },
+      { id: 'public', label: 'Public affairs', thumbs: ['story-polb-bloomberg.jpg', 'story-polb-semafor.jpg'], r: 1.5 },
+      { id: 'sports', label: 'Sports & entertainment', thumbs: ['story-willow-cnbc.jpg', 'story-longgame-wsj.jpg'], r: -1 },
       { id: 'consumer', label: 'Consumer', thumbs: ['story-odwalla-axios.jpg', 'story-curacao-cbs.jpg'], r: 2 }
     ];
     const fmt = n => n.toLocaleString('en-US');
@@ -390,20 +390,20 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // Highlighted coverage: a wall of mastheads. Logos where we have them, set type otherwise.
 const MASTHEADS = [
   { name: 'The Wall Street Journal', logo: 'logos/wsj.svg', ar: 301 / 28, h: 30, head: 'The Long Game review: an education in cricket', client: 'Willow', url: 'https://www.wsj.com/arts-culture/television/the-long-game-saurabh-netravalkar-between-two-worlds-review-an-education-in-cricket-e9977129' },
-  { name: 'Bloomberg', size: 3.4, head: 'Port of Long Beach had record year in 2025 despite trade turmoil', client: 'Port of Long Beach', url: 'https://www.bloomberg.com/news/articles/2026-01-15/port-of-long-beach-had-record-year-in-2025-despite-trade-turmoil' },
+  { name: 'Bloomberg', logo: 'logos/bloomberg.png', ar: 426 / 92, h: 52, head: 'Port of Long Beach had record year in 2025 despite trade turmoil', client: 'Port of Long Beach', url: 'https://www.bloomberg.com/news/articles/2026-01-15/port-of-long-beach-had-record-year-in-2025-despite-trade-turmoil' },
   { name: 'VentureBeat', size: 1.6, head: 'Impossible Cloud raises $7.6M to decentralize cloud services', client: 'Impossible Cloud', url: 'https://venturebeat.com/business/impossible-cloud-raises-7-6m-to-decentralize-cloud-services-with-web3/' },
   { name: 'Reuters', logo: 'logos/reuters.svg', ar: 950 / 260.2, h: 62, head: 'Netravalkar juggles tech job while chasing Olympic dream', client: 'Willow', url: 'https://www.reuters.com/sports/cricket/netravalkar-juggles-tech-job-while-chasing-olympic-dream-2026-06-08/' },
   { name: 'Business Insider', size: 2.3, head: 'Who might buy Chrome if Google had to sell it', client: 'Search.com', url: 'https://www.businessinsider.com/chrome-buyers-web-browser-google-antitrust-case-search-perplexity-yahoo-2025-8' },
   { name: 'CBS News Los Angeles', logo: 'logos/cbs.svg', ar: 1, h: 34, label: 'CBS News LA', head: 'Curacao launches free program for residents affected by immigration sweeps', client: 'Curacao', url: 'https://www.cbsnews.com/losangeles/video/curacao-launches-free-program-to-help-residents-affected-by-immigration-sweeps/' },
   { name: 'Forbes', logo: 'logos/forbes.svg', ar: 200 / 54, h: 62, head: 'The most valuable skill in American cricket has nothing to do with cricket', client: 'Texas Super Kings', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/' },
-  { name: 'Semafor', size: 1.6, head: 'Why the Port of Long Beach is betting that US imports will continue to grow', client: 'Port of Long Beach', url: 'https://www.semafor.com/article/02/20/2026/why-the-port-of-long-beach-is-betting-that-us-imports-will-continue-to-grow' },
-  { name: 'CNBC', size: 3.2, head: 'U.S. national cricket team wins upset against Pakistan in Cricket World Cup', client: 'Willow', url: 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html' },
+  { name: 'Semafor', logo: 'logos/semafor.png', ar: 567 / 99, h: 26, head: 'Why the Port of Long Beach is betting that US imports will continue to grow', client: 'Port of Long Beach', url: 'https://www.semafor.com/article/02/20/2026/why-the-port-of-long-beach-is-betting-that-us-imports-will-continue-to-grow' },
+  { name: 'CNBC', logo: 'logos/cnbc.png', ar: 207 / 63, h: 54, head: 'Team USA upsets Pakistan in historic cricket World Cup victory', client: 'Willow', url: 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html' },
   { name: 'Los Angeles Times', logo: 'logos/latimes.svg', ar: 720 / 91.86, h: 32, head: 'Port of Long Beach buys downtown office tower as vacancies surge', client: 'Port of Long Beach', url: 'https://www.latimes.com/business/story/2026-08-05/port-of-long-beach-buys-downtown-office-tower-as-vacancies-surge' },
   { name: 'Axios', size: 1.7, head: 'Odwalla returns to shelves under Grupo Jumex', client: 'Odwalla', url: 'https://www.axios.com/pro/retail-deals/2025/03/18/odwalla-juice-smoothie-relaunch-coca-cola-jumex' },
   { name: 'ESPN', logo: 'logos/espn.svg', ar: 554 / 137, h: 42, head: 'Utah football players receive trucks in NIL partnership', client: 'Utah 360°', url: 'https://www.espn.com/college-sports/story/_/id/38575432/utah-utes-football-receive-trucks-nil-partnership' },
   { name: 'NPR Marketplace', size: 2, head: 'Ports see a tsunami of imports amid tariff uncertainty', client: 'Port of Long Beach', url: 'https://www.marketplace.org/story/2026/10/19/ports-see-tsunami-of-imports-thank-to-tariff-geopolitical-uncertainty' },
   { name: 'Decrypt', size: 1.5, head: 'Google gets $35 billion offer for Chrome', client: 'Search.com', url: 'https://decrypt.co/335357/google-gets-35-billion-offer-chrome-ai-browser-escalates' },
-  { name: 'USA Today', size: 2.3, head: 'Utah football players receive trucks through NIL deal', client: 'Utah 360°', url: 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/' },
+  { name: 'USA Today', logo: 'logos/usatoday.png', ar: 186 / 72, h: 46, head: 'Utah Utes football, basketball, gymnastics teams get new cars in NIL deal', client: 'Utah 360°', url: 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/' },
   { name: 'NBC Los Angeles', logo: 'logos/nbc.svg', ar: 1, h: 34, label: 'NBC Los Angeles', head: 'Curacao program covers debt for customers affected by deportation', client: 'Curacao', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084' },
   { name: 'Yahoo Sports', size: 1.6, head: 'The most valuable skill in American cricket, via Forbes', client: 'Texas Super Kings', url: 'https://sports.yahoo.com/articles/most-valuable-skill-american-cricket-002428085.html' },
   { name: 'Light Reading', size: 1.5, head: 'Charter’s ad unit buys ShowSeeker', client: 'ShowSeeker', url: 'https://www.lightreading.com/video-streaming/charter-s-ad-unit-buys-showseeker' },
