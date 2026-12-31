@@ -234,10 +234,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
   if (desk) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const BOARDS = [
-      { id: 'tech', label: 'Tech', thumbs: ['story-search-bi.jpg', 'story-impossible-vb.jpg'], r: -2 },
-      { id: 'public', label: 'Public affairs', thumbs: ['story-polb-bloomberg.jpg', 'story-polb-semafor.jpg'], r: 1.5 },
-      { id: 'sports', label: 'Sports & entertainment', thumbs: ['story-willow-cnbc.jpg', 'story-longgame-wsj.jpg'], r: -1 },
-      { id: 'consumer', label: 'Consumer', thumbs: ['story-odwalla-axios.jpg', 'story-curacao-cbs.jpg'], r: 2 }
+      { id: 'tech', label: 'Tech', thumbs: ['story-search-bi.jpg', 'story-impossible-vb.jpg'], r: -2,
+        rows: [['Clients', 'Search.com, StreamTV Show, Impossible Cloud, Planetcast, Viamedia, SCTE'], ['Coverage in', 'Business Insider, Axios, VentureBeat, The Hollywood Reporter'], ['Analyst briefings', 'Forrester, Gartner, Frost & Sullivan, IDC']] },
+      { id: 'public', label: 'Public affairs', thumbs: ['story-polb-bloomberg.jpg', 'story-polb-semafor.jpg'], r: 1.5,
+        rows: [['Clients', 'Port of Long Beach, Curacao'], ['Coverage in', 'Bloomberg, Reuters, Semafor, Los Angeles Times'], ['Interviews with', 'Bloomberg TV, NPR Marketplace, KCAL']] },
+      { id: 'sports', label: 'Sports & entertainment', thumbs: ['story-willow-cnbc.jpg', 'story-longgame-wsj.jpg'], r: -1,
+        rows: [['Clients', 'Texas Super Kings, Willow, Utah 360°'], ['Coverage in', 'The Wall Street Journal, CNBC, ESPN, USA Today'], ['Interviews with', 'Forbes, Reuters, The Observer']] },
+      { id: 'consumer', label: 'Consumer', thumbs: ['story-odwalla-axios.jpg', 'story-curacao-cbs.jpg'], r: 2,
+        rows: [['Clients', 'Odwalla, Curacao'], ['Coverage in', 'Axios, CBS News Los Angeles, NBC Los Angeles, Telemundo 52'], ['Interviews with', 'Axios, BevNET, KCAL']] }
     ];
     const fmt = n => n.toLocaleString('en-US');
     const casesFor = id => CASES.filter(c => c.sectors.includes(id));
@@ -275,7 +279,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
           <span class="metal" aria-hidden="true"></span>
           <span class="paper">
             <span class="paper-label">${esc(b.label)}</span>
-            <span class="paper-stats"><b>${t.n}</b> campaigns<br><b>${fmt(t.stories)}</b> stories<br><b>${t.briefings}</b> interviews and briefings</span>
+            <span class="paper-rows">${b.rows.map(([k, v]) => `<span class="paper-row"><i>${esc(k)}</i>${esc(v)}</span>`).join('')}</span>
+            <span class="paper-total"><b>${fmt(t.stories)}</b> stories · <b>${t.briefings}</b> interviews and briefings</span>
             <span class="paper-thumbs" aria-hidden="true">${b.thumbs.map(src => `<img src="${src}" alt="">`).join('')}</span>
             <span class="paper-open">Open ↗</span>
           </span>
