@@ -428,20 +428,31 @@ const MASTHEADS = [
   }
 }
 
-// Custom cursor: a dot that grows into a labeled bubble over anything clickable (mouse only)
+// Custom cursor: a pencil, with a small tag that names the action over anything clickable (mouse only)
 {
   const fine = window.matchMedia('(pointer: fine) and (hover: hover)');
   if (fine.matches) {
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cur = document.createElement('div');
     cur.className = 'cursor';
     cur.setAttribute('aria-hidden', 'true');
-    cur.innerHTML = '<span class="cursor-ring"><span class="cursor-label"></span></span><span class="cursor-dot"></span>';
+    cur.innerHTML = `
+      <span class="pencil">
+        <svg viewBox="0 0 36 36" width="48" height="48">
+          <g transform="translate(1.5 1.5) rotate(45)" stroke="#11110f" stroke-width=".8" stroke-linejoin="round">
+            <polygon points="4,-1.5 11,-4.5 11,4.5 4,1.5" fill="#f1dcb8"/>
+            <polygon points="0,0 4,-1.5 4,1.5" fill="#11110f"/>
+            <rect x="11" y="-4.5" width="22" height="9" fill="#f5c242"/>
+            <rect x="11" y="-1.4" width="22" height="2.8" fill="#e3ab25" stroke="none"/>
+            <rect x="33" y="-4.5" width="4" height="9" fill="#c9c9c4"/>
+            <rect x="37" y="-4.5" width="5" height="9" rx="1.6" fill="#ee9b93"/>
+          </g>
+        </svg>
+      </span>
+      <span class="cursor-tag"></span>`;
     document.body.appendChild(cur);
     document.documentElement.classList.add('has-cursor');
-    const ring = cur.querySelector('.cursor-ring');
-    const dot = cur.querySelector('.cursor-dot');
-    const label = cur.querySelector('.cursor-label');
+    const pencil = cur.querySelector('.pencil');
+    const tag = cur.querySelector('.cursor-tag');
     const LABELS = [
       ['.clip, .mast, .story-tile, .headline-tile, .case-links a, .writing-actions a', 'Read'],
       ['.board', 'Open'],
@@ -453,28 +464,19 @@ const MASTHEADS = [
       ['a[href^="#"]', 'Go'],
       ['a, button', 'Open']
     ];
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
     addEventListener('pointermove', e => {
-      x = e.clientX; y = e.clientY;
-      dot.style.transform = `translate(${x}px, ${y}px)`;
-      if (still) ring.style.transform = `translate(${x}px, ${y}px)`;
+      const t = `translate(${e.clientX}px, ${e.clientY}px)`;
+      pencil.style.transform = t;
+      tag.style.transform = t;
       cur.classList.add('on');
     }, { passive: true });
     document.addEventListener('pointerleave', () => cur.classList.remove('on'));
     document.addEventListener('pointerover', e => {
       const hit = LABELS.find(([sel]) => e.target.closest(sel));
       cur.classList.toggle('active', !!hit);
-      label.textContent = hit ? hit[1] : '';
+      if (hit) tag.textContent = hit[1];
     });
     addEventListener('pointerdown', () => cur.classList.add('press'));
     addEventListener('pointerup', () => cur.classList.remove('press'));
-    if (!still) {
-      const loop = () => {
-        rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
-        ring.style.transform = `translate(${rx}px, ${ry}px)`;
-        requestAnimationFrame(loop);
-      };
-      loop();
-    }
   }
 }
