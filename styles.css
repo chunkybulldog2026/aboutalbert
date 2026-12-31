@@ -312,14 +312,7 @@ footer{display:flex;justify-content:space-between;padding:2rem 4vw;font-size:.85
 @keyframes circle{to{stroke-dashoffset:0}}
 
 /* Scroll animations (only when JS runs and motion is allowed) */
-.marked{position:relative;display:inline-block}
-.underline{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.3em;overflow:visible;pointer-events:none}
-.underline path{fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
-.coverage .underline path{stroke:#8ea7ff}
-.anim-ready [data-anim=line]:not(.in) .underline path{stroke-dashoffset:1}
-.anim-ready [data-anim=line].in .underline path{animation:draw .7s .15s cubic-bezier(.4,.1,.2,1) backwards}
-@keyframes draw{from{stroke-dashoffset:1}}
-
+.coverage .anim-ready [data-anim=line]:not(.in) .anim-ready [data-anim=line].in 
 .anim-ready [data-anim=drop]:not(.in){opacity:0}
 .anim-ready [data-anim=drop].in{animation:boarddrop .7s cubic-bezier(.2,.9,.25,1.15) backwards;animation-delay:calc(var(--i,0) * .1s)}
 @keyframes boarddrop{from{opacity:0;transform:translateY(-70px) rotate(calc(var(--r) * 4)) scale(1.06)}}

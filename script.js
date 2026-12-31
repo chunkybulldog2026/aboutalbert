@@ -540,13 +540,6 @@ const MASTHEADS = [
   if (!still && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('anim-ready');
 
-    // Pencil underline under each section heading
-    document.querySelectorAll('.section h2, .coverage-head h2, .contact-release h2').forEach(h => {
-      h.classList.add('marked');
-      h.setAttribute('data-anim', 'line');
-      h.insertAdjacentHTML('beforeend', '<svg class="underline" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 60 4, 120 13, 180 8 S 270 5, 297 9"/></svg>');
-    });
-
     // Papers dealt onto the desk
     document.querySelectorAll('.writing-feature-card, .writing-card, .recognition > div').forEach((el, i, all) => {
       el.setAttribute('data-anim', 'deal');
