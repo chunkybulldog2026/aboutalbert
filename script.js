@@ -427,3 +427,54 @@ const MASTHEADS = [
     }).join('');
   }
 }
+
+// Custom cursor: a dot that grows into a labeled bubble over anything clickable (mouse only)
+{
+  const fine = window.matchMedia('(pointer: fine) and (hover: hover)');
+  if (fine.matches) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cur = document.createElement('div');
+    cur.className = 'cursor';
+    cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<span class="cursor-ring"><span class="cursor-label"></span></span><span class="cursor-dot"></span>';
+    document.body.appendChild(cur);
+    document.documentElement.classList.add('has-cursor');
+    const ring = cur.querySelector('.cursor-ring');
+    const dot = cur.querySelector('.cursor-dot');
+    const label = cur.querySelector('.cursor-label');
+    const LABELS = [
+      ['.clip, .mast, .story-tile, .headline-tile, .case-links a, .writing-actions a', 'Read'],
+      ['.board', 'Open'],
+      ['[data-step]', 'Flip'],
+      ['.index button, .switch button', 'Jump'],
+      ['.back', 'Back'],
+      ['.photo', 'Hi'],
+      ['a[href^="mailto:"]', 'Email'],
+      ['a[href^="#"]', 'Go'],
+      ['a, button', 'Open']
+    ];
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+    addEventListener('pointermove', e => {
+      x = e.clientX; y = e.clientY;
+      dot.style.transform = `translate(${x}px, ${y}px)`;
+      if (still) ring.style.transform = `translate(${x}px, ${y}px)`;
+      cur.classList.add('on');
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+    document.addEventListener('pointerover', e => {
+      const hit = LABELS.find(([sel]) => e.target.closest(sel));
+      cur.classList.toggle('active', !!hit);
+      label.textContent = hit ? hit[1] : '';
+    });
+    addEventListener('pointerdown', () => cur.classList.add('press'));
+    addEventListener('pointerup', () => cur.classList.remove('press'));
+    if (!still) {
+      const loop = () => {
+        rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
+        ring.style.transform = `translate(${rx}px, ${ry}px)`;
+        requestAnimationFrame(loop);
+      };
+      loop();
+    }
+  }
+}
