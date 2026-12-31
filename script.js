@@ -25,7 +25,7 @@ const CASES = [
     id: 'search', sectors: ['tech'], wide: true, name: 'Search.com / Ad.com', line: 'AI search launch and a $35B bid for Chrome',
     num: '96', numLabel: 'stories', stories: 96, briefings: 18,
     title: 'Launching an AI search engine, then bidding $35 billion for Google Chrome',
-    copy: 'Led media relations for the Search.com launch, which pays publishers whose content its AI answers use, and for its bid to buy Chrome during the Google antitrust case. Secured 18 interviews and briefings plus a Forrester analyst briefing.',
+    copy: 'Led media relations for the Search.com launch, which pays publishers whose content its AI answers use, and for its $35 billion bid to buy Google Chrome. Secured 18 interviews and briefings plus a Forrester analyst briefing.',
     tiles: [
       { img: 'story-search-bi.jpg', outlet: 'Business Insider', url: 'https://www.businessinsider.com/chrome-buyers-web-browser-google-antitrust-case-search-perplexity-yahoo-2025-8' },
       { img: 'story-search-admonsters.jpg', outlet: 'AdMonsters', url: 'https://www.admonsters.com/search-com-has-a-novel-approach-to-ai-search-pay-publishers-for-their-content/' }
@@ -70,7 +70,7 @@ const CASES = [
     id: 'viamedia', sectors: ['tech'], name: 'Viamedia and ShowSeeker', line: 'Local TV ad tech',
     num: '376', numLabel: 'stories', stories: 376, briefings: 13,
     title: 'Two ad tech clients: 376 stories, 31 award wins and an acquisition by Charter',
-    copy: 'Ran day-to-day PR for Viamedia, reaching 157.8% and 170% of its annual KPIs, and pitched 650+ journalists when its antitrust case against Comcast moved forward. Secured analyst briefings with Frost & Sullivan, SmartTech Research and Jeff Kagan for ShowSeeker, which Charter’s Spectrum Reach later acquired.',
+    copy: 'Ran day-to-day PR for Viamedia, reaching 157.8% and 170% of its annual KPIs, and secured analyst briefings with Frost & Sullivan and SmartTech Research for ShowSeeker, which Charter’s Spectrum Reach later acquired.',
     tiles: [
       { outlet: 'Light Reading', headline: 'Charter’s ad unit buys ShowSeeker', url: 'https://www.lightreading.com/video-streaming/charter-s-ad-unit-buys-showseeker' },
       { outlet: 'MediaPost', headline: 'Viamedia acquires LocalFactor, strengthens local advertising', url: 'https://www.mediapost.com/publications/article/404476/viamedia-acquires-localfactor-strengthens-local-a.html' }
