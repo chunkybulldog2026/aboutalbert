@@ -310,3 +310,34 @@ footer{display:flex;justify-content:space-between;padding:2rem 4vw;font-size:.85
 .ring.draw path{animation:circle .5s cubic-bezier(.4,.1,.2,1) forwards}
 .ring.shown path{stroke-dashoffset:0}
 @keyframes circle{to{stroke-dashoffset:0}}
+
+/* Scroll animations (only when JS runs and motion is allowed) */
+.marked{position:relative;display:inline-block}
+.underline{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.3em;overflow:visible;pointer-events:none}
+.underline path{fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.coverage .underline path{stroke:#8ea7ff}
+.anim-ready [data-anim=line]:not(.in) .underline path{stroke-dashoffset:1}
+.anim-ready [data-anim=line].in .underline path{animation:draw .7s .15s cubic-bezier(.4,.1,.2,1) backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+
+.anim-ready [data-anim=drop]:not(.in){opacity:0}
+.anim-ready [data-anim=drop].in{animation:boarddrop .7s cubic-bezier(.2,.9,.25,1.15) backwards;animation-delay:calc(var(--i,0) * .1s)}
+@keyframes boarddrop{from{opacity:0;transform:translateY(-70px) rotate(calc(var(--r) * 4)) scale(1.06)}}
+
+.anim-ready [data-anim=stamp]:not(.in){opacity:0}
+.anim-ready [data-anim=stamp].in{animation:stamp .45s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i,0) * .05s)}
+@keyframes stamp{from{opacity:0;transform:translateY(var(--y)) rotate(calc(var(--r) * -3)) scale(1.6)}}
+
+.anim-ready [data-anim=deal]:not(.in){opacity:0}
+.anim-ready [data-anim=deal].in{animation:deal .65s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * .12s)}
+@keyframes deal{from{opacity:0;transform:translate(-40px,60px) rotate(-8deg)}}
+
+.anim-ready [data-anim=rise]:not(.in){opacity:0}
+.anim-ready [data-anim=rise].in{animation:rise .5s ease-out backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+.anim-ready [data-anim=land]:not(.in){opacity:0}
+.anim-ready [data-anim=land].in{animation:land .75s cubic-bezier(.2,.9,.25,1.1) backwards}
+.anim-ready [data-anim=land].in .hash{animation:hashstamp .4s .7s cubic-bezier(.2,.9,.3,1.4) backwards}
+@keyframes land{from{opacity:0;transform:translateY(-80px) rotate(-6deg) scale(1.05)}}
+@keyframes hashstamp{from{opacity:0;transform:scale(2.2)}}

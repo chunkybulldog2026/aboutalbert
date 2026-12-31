@@ -271,7 +271,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
       desk.className = 'desk';
       desk.innerHTML = BOARDS.map(b => {
         const t = totals(casesFor(b.id));
-        return `<button class="board" type="button" data-board="${b.id}" style="--r:${b.r}deg">
+        return `<button class="board" type="button" data-board="${b.id}" data-anim="drop" style="--r:${b.r}deg;--i:${BOARDS.indexOf(b)}">
           <span class="metal" aria-hidden="true"></span>
           <span class="paper">
             <span class="paper-label">${esc(b.label)}</span>
@@ -423,7 +423,7 @@ const MASTHEADS = [
       const mark = m.logo
         ? `<span class="mark" style="--src:url('${esc(m.logo)}');width:calc(${(m.h * m.ar).toFixed(0)}px * var(--k));height:calc(${m.h}px * var(--k))" aria-hidden="true"></span>${m.label ? `<span class="mark-label">${esc(m.label)}</span>` : ''}`
         : `<span class="type" style="font-size:calc(${m.size}rem * var(--k))">${esc(m.name)}</span>`;
-      return `<a class="mast" href="${esc(m.url)}" target="_blank" rel="noreferrer" style="--r:${tilts[i % tilts.length]}deg;--y:${lifts[i % lifts.length]}px" aria-label="${esc(m.name)}: ${esc(m.head)}">
+      return `<a class="mast" data-anim="stamp" href="${esc(m.url)}" target="_blank" rel="noreferrer" style="--r:${tilts[i % tilts.length]}deg;--y:${lifts[i % lifts.length]}px;--i:${i}" aria-label="${esc(m.name)}: ${esc(m.head)}">
         ${mark}
         <span class="tip"><b>${esc(m.client)}</b>${esc(m.head)}<i>Read ↗</i></span>
       </a>`;
@@ -530,5 +530,43 @@ const MASTHEADS = [
     addEventListener('scroll', () => { if (target) place(target, false); }, { passive: true });
     addEventListener('pointerdown', () => cur.classList.add('press'));
     addEventListener('pointerup', () => cur.classList.remove('press'));
+  }
+}
+
+// Scroll animations, all in the desk-and-clippings theme. Content stays visible without JS
+// and for people who turn motion off.
+{
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('anim-ready');
+
+    // Pencil underline under each section heading
+    document.querySelectorAll('.section h2, .coverage-head h2, .contact-release h2').forEach(h => {
+      h.classList.add('marked');
+      h.setAttribute('data-anim', 'line');
+      h.insertAdjacentHTML('beforeend', '<svg class="underline" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 60 4, 120 13, 180 8 S 270 5, 297 9"/></svg>');
+    });
+
+    // Papers dealt onto the desk
+    document.querySelectorAll('.writing-feature-card, .writing-card, .recognition > div').forEach((el, i, all) => {
+      el.setAttribute('data-anim', 'deal');
+      const siblings = [...el.parentElement.children];
+      el.style.setProperty('--i', siblings.indexOf(el));
+    });
+    document.querySelectorAll('.timeline-item, .degree').forEach(el => el.setAttribute('data-anim', 'rise'));
+    const contactCard = document.querySelector('.contact-release');
+    if (contactCard) contactCard.setAttribute('data-anim', 'land');
+
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }), { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+
+    const watch = root => root.querySelectorAll('[data-anim]:not(.in)').forEach(el => io.observe(el));
+    watch(document);
+    // Clipboards are redrawn when you return to the desk; watch the new ones too
+    const desk = document.querySelector('.desk');
+    if (desk) new MutationObserver(() => watch(desk)).observe(desk, { childList: true });
   }
 }
