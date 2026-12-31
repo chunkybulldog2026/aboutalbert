@@ -14,7 +14,7 @@ nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 // Work explorer data. stories and briefings feed the running totals above the list.
 const SECTORS = [
   { id: 'tech', label: 'Tech' },
-  { id: 'public', label: 'Public sector' },
+  { id: 'public', label: 'Public affairs' },
   { id: 'sports', label: 'Sports & entertainment' },
   { id: 'consumer', label: 'Consumer' },
   { id: 'all', label: 'All' }
@@ -233,7 +233,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const BOARDS = [
       { id: 'tech', label: 'Tech', thumbs: ['story-search-bi.jpg', 'story-impossible-vb.jpg'], r: -2 },
-      { id: 'public', label: 'Public sector', thumbs: ['story-curacao-cbs.jpg', 'story-curacao-nbc.jpg'], r: 1.5 },
+      { id: 'public', label: 'Public affairs', thumbs: ['story-curacao-cbs.jpg', 'story-curacao-nbc.jpg'], r: 1.5 },
       { id: 'sports', label: 'Sports & entertainment', thumbs: ['story-longgame-wsj.jpg', 'story-utah-espn.jpg'], r: -1 },
       { id: 'consumer', label: 'Consumer', thumbs: ['story-odwalla-axios.jpg', 'story-curacao-cbs.jpg'], r: 2 }
     ];
