@@ -1,15 +1,13 @@
-const toggle=document.querySelector('.menu-toggle');
-const nav=document.querySelector('#site-nav');
-toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
-nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false')}));
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#nav');
 
-const filterButtons=[...document.querySelectorAll('.filter-button')];
-const projectCards=[...document.querySelectorAll('.project-card')];
-filterButtons.forEach(button=>button.addEventListener('click',()=>{
-  const filter=button.dataset.filter;
-  filterButtons.forEach(b=>b.classList.toggle('active',b===button));
-  projectCards.forEach(card=>{
-    const industries=(card.dataset.industry||'').split(/\s+/);
-    card.hidden=filter!=='all'&&!industries.includes(filter);
-  });
+menu?.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') === 'true';
+  menu.setAttribute('aria-expanded', String(!open));
+  nav.classList.toggle('open', !open);
+});
+
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menu?.setAttribute('aria-expanded', 'false');
 }));
