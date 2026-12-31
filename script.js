@@ -38,10 +38,7 @@ const CASES = [
     num: '194', numLabel: 'stories', stories: 194, briefings: 0,
     title: 'Putting 10 journalists on stage at the streaming industry’s biggest event',
     copy: 'Led media relations for the 2026 StreamTV Show. Recruited reporters from Axios, Business Insider, CNET and Forbes as session moderators and grew media attendance 26%. StreamTV Europe in Lisbon added 134 stories, six of them in The Hollywood Reporter.',
-    tiles: [
-      { img: 'story-streamtv-axios.jpg', outlet: 'Axios', url: 'https://www.axios.com/2026/06/18/fox-roku-streaming-distribution-bias' },
-      { img: 'story-streamtv-adex.jpg', outlet: 'AdExchanger', url: 'https://www.adexchanger.com/tv/inside-the-trade-desks-pitch-for-ventura-tv-os/' }
-    ],
+    tiles: [],
     metrics: [['194', 'stories'], ['773M', 'combined audience'], ['10', 'journalist moderators'], ['63', 'media attendees, up 26%']],
     links: [['NewscastStudio', 'https://www.newscaststudio.com/2026/06/22/at-streamtv-show-a-growth-story-runs-into-its-own-math-and-measurement/']]
   },
@@ -90,14 +87,6 @@ const CASES = [
     ],
     metrics: [['574', 'media hits'], ['689M', 'combined reach']],
     links: [['Light Reading', 'https://www.lightreading.com/cable-technology/techexpo-wrap-up-cable-goes-back-to-the-future']]
-  },
-  {
-    id: 'reporting', sectors: ['tech'], blue: true, name: 'Reporting', line: 'Custom AI dashboards',
-    stories: 0, briefings: 0,
-    title: 'Custom real-time AI dashboards for every client',
-    copy: 'I build dashboards that update as stories publish, with AI tagging every story and drafting insights the client can use. Reporting is current every day instead of at month’s end. I also lead AI training for my agency.',
-    tiles: [], track: ['Coverage', 'Reach', 'Sentiment', 'KPI progress'],
-    metrics: [], links: []
   },
   {
     id: 'polb', sectors: ['public'], wide: true, name: 'Port of Long Beach', line: 'CEO media program, Davos and New York',
@@ -239,72 +228,134 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 }
 
 {
-  const tabsEl = document.querySelector('.tabs');
-  const grid = document.querySelector('.project-grid');
-  const tallyEl = document.querySelector('.tally');
-  if (tabsEl && grid) {
-    let sector = 'all';
+  const desk = document.querySelector('.desk');
+  if (desk) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const BOARDS = [
+      { id: 'tech', label: 'Tech', thumbs: ['story-search-bi.jpg', 'story-impossible-vb.jpg'], r: -2 },
+      { id: 'public', label: 'Public sector', thumbs: ['story-curacao-cbs.jpg', 'story-curacao-nbc.jpg'], r: 1.5 },
+      { id: 'sports', label: 'Sports & entertainment', thumbs: ['story-longgame-wsj.jpg', 'story-utah-espn.jpg'], r: -1 },
+      { id: 'consumer', label: 'Consumer', thumbs: ['story-odwalla-axios.jpg', 'story-curacao-cbs.jpg'], r: 2 }
+    ];
     const fmt = n => n.toLocaleString('en-US');
-    const inSector = c => sector === 'all' || c.sectors.includes(sector);
+    const casesFor = id => CASES.filter(c => c.sectors.includes(id));
+    const totals = list => ({
+      n: list.length,
+      stories: list.reduce((a, c) => a + c.stories, 0),
+      briefings: list.reduce((a, c) => a + c.briefings, 0)
+    });
+    let open = null;
+    let page = 0;
 
     const tile = t => t.img
-      ? `<a class="story-tile" href="${esc(t.url)}" target="_blank" rel="noreferrer"><img src="${esc(t.img)}" alt="${esc(t.outlet)} story" loading="lazy"><span><strong>${esc(t.outlet)}</strong><b>View story ↗</b></span></a>`
+      ? `<a class="story-tile" href="${esc(t.url)}" target="_blank" rel="noreferrer"><img src="${esc(t.img)}" alt="${esc(t.outlet)} story"><span><strong>${esc(t.outlet)}</strong><b>View story ↗</b></span></a>`
       : `<a class="headline-tile" href="${esc(t.url)}" target="_blank" rel="noreferrer"><strong>${esc(t.outlet)}</strong><span>${esc(t.headline)}</span><b>${esc(t.verb || 'Read')} ↗</b></a>`;
 
-    const parts = c => ({
-      head: `<p class="client">${esc(c.name)}</p><h3>${esc(c.title)}</h3><p class="project-copy">${esc(c.copy)}</p>`,
-      tiles: c.tiles.length ? `<div class="story-grid">${c.tiles.map(tile).join('')}</div>` : '',
-      track: c.track ? `<ul class="track">${c.track.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '',
-      metrics: c.metrics.length ? `<div class="metric-grid">${c.metrics.map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>` : '',
-      notes: (c.notes || []).map(n => `<p class="project-note">${esc(n)}</p>`).join(''),
-      links: c.links.length ? `<div class="case-links">${c.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(l)} ↗</a>`).join('')}</div>` : ''
-    });
+    const sheet = c => `
+      <div class="sheet-text">
+        <p class="client">${esc(c.name)}</p>
+        <h3>${esc(c.title)}</h3>
+        <p class="project-copy">${esc(c.copy)}</p>
+        ${(c.notes || []).map(n => `<p class="project-note">${esc(n)}</p>`).join('')}
+        ${c.links.length ? `<div class="case-links">${c.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(l)} ↗</a>`).join('')}</div>` : ''}
+      </div>
+      <div class="sheet-proof">
+        ${c.tiles.length ? `<div class="story-grid">${c.tiles.map(tile).join('')}</div>` : ''}
+        <div class="metric-grid">${c.metrics.map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>
+      </div>`;
 
-    const card = (c, dark) => {
-      const p = parts(c);
-      const cls = `project-card${c.wide ? ' wide' : ''}${c.blue ? ' blue' : dark ? ' dark' : ''}`;
-      if (c.wide) return `<article class="${cls}"><div class="wide-left">${p.head}${p.notes}${p.links}</div><div class="wide-right">${p.tiles}${p.metrics}</div></article>`;
-      return `<article class="${cls}">${p.head}${p.tiles}${p.track}${p.metrics}${p.notes}${p.links}</article>`;
-    };
-
-    function render() {
-      const v = CASES.filter(inSector);
-      const tech = v.filter(c => c.sectors.includes('tech'));
-      const rest = v.filter(c => !c.sectors.includes('tech'));
-      let html = '';
-      const block = list => {
-        let col = 0, row = 0;
-        list.forEach(c => {
-          if (c.wide) { html += card(c, true); row++; col = 0; return; }
-          html += card(c, (row + col) % 2 === 1);
-          col++; if (col === 2) { col = 0; row++; }
-        });
-      };
-      if (sector === 'all') {
-        block(tech);
-        if (rest.length) html += '<h3 class="group-head">Beyond tech</h3>';
-        block(rest);
-      } else block(v);
-      grid.innerHTML = html;
-
-      const stories = v.reduce((a, c) => a + c.stories, 0);
-      const briefings = v.reduce((a, c) => a + c.briefings, 0);
-      const label = sector === 'all' ? 'campaigns' : `${SECTORS.find(s => s.id === sector).label.toLowerCase()} campaigns`;
-      tallyEl.innerHTML = `<b>${v.filter(c => c.stories || c.briefings).length}</b> ${esc(label)} · <b>${fmt(stories)}</b> stories · <b>${briefings}</b> interviews and briefings`;
-      tabsEl.innerHTML = ['all', 'tech', 'public', 'sports', 'consumer'].map(id => {
-        const s = SECTORS.find(x => x.id === id);
-        const n = CASES.filter(c => (id === 'all' || c.sectors.includes(id)) && (c.stories || c.briefings)).length;
-        return `<button class="tab" type="button" data-sector="${id}" aria-pressed="${id === sector}">${esc(s.label)}<small>${n}</small></button>`;
+    function renderDesk() {
+      open = null;
+      desk.className = 'desk';
+      desk.innerHTML = BOARDS.map(b => {
+        const t = totals(casesFor(b.id));
+        return `<button class="board" type="button" data-board="${b.id}" style="--r:${b.r}deg">
+          <span class="metal" aria-hidden="true"></span>
+          <span class="paper">
+            <span class="paper-label">${esc(b.label)}</span>
+            <span class="paper-stats"><b>${t.n}</b> campaigns<br><b>${fmt(t.stories)}</b> stories<br><b>${t.briefings}</b> interviews and briefings</span>
+            <span class="paper-thumbs" aria-hidden="true">${b.thumbs.map(src => `<img src="${src}" alt="">`).join('')}</span>
+            <span class="paper-open">Open ↗</span>
+          </span>
+        </button>`;
       }).join('');
     }
 
-    tabsEl.addEventListener('click', e => {
-      const b = e.target.closest('.tab');
-      if (!b) return;
-      sector = b.dataset.sector;
-      render();
+    function renderOpen(id, idx = 0, focus = true) {
+      open = id; page = idx;
+      const b = BOARDS.find(x => x.id === id);
+      const list = casesFor(id);
+      desk.className = 'desk is-open';
+      desk.innerHTML = `
+        <div class="desk-bar">
+          <button class="back" type="button">← All clipboards</button>
+          <div class="switch" role="group" aria-label="Switch clipboard">${BOARDS.map(x => `<button type="button" data-board="${x.id}" aria-pressed="${x.id === id}">${esc(x.label)}</button>`).join('')}</div>
+        </div>
+        <div class="bigboard">
+          <span class="metal" aria-hidden="true"></span>
+          <div class="index" role="group" aria-label="${esc(b.label)} campaigns">${list.map((c, i) => `<button type="button" data-page="${i}" aria-current="${i === idx}">${esc(c.name)}</button>`).join('')}</div>
+          <div class="stack">
+            <article class="sheet" aria-live="polite"></article>
+          </div>
+          <div class="pager">
+            <button type="button" data-step="-1" aria-label="Previous sheet">←</button>
+            <span class="count"></span>
+            <button type="button" data-step="1" aria-label="Next sheet">→</button>
+          </div>
+        </div>`;
+      fill(false);
+      if (focus) desk.querySelector('.bigboard').scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+    }
+
+    function fill(animate, dir = 1) {
+      const list = casesFor(open);
+      const el = desk.querySelector('.sheet');
+      const put = () => {
+        el.innerHTML = sheet(list[page]);
+        desk.querySelector('.count').textContent = `${page + 1} of ${list.length}`;
+        desk.querySelectorAll('.index button').forEach((b, i) => b.setAttribute('aria-current', String(i === page)));
+      };
+      if (!animate || still) { put(); return; }
+      el.classList.remove('flip-in');
+      el.classList.add(dir > 0 ? 'flip-out' : 'flip-back');
+      setTimeout(() => {
+        put();
+        el.classList.remove('flip-out', 'flip-back');
+        el.classList.add('flip-in');
+      }, 260);
+    }
+
+    function go(i, dir) {
+      const n = casesFor(open).length;
+      page = (i + n) % n;
+      fill(true, dir);
+    }
+
+    desk.addEventListener('click', e => {
+      const board = e.target.closest('[data-board]');
+      if (board) { renderOpen(board.dataset.board, 0, !board.closest('.switch')); return; }
+      if (e.target.closest('.back')) { renderDesk(); desk.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); return; }
+      const p = e.target.closest('[data-page]');
+      if (p) { const i = Number(p.dataset.page); go(i, i >= page ? 1 : -1); return; }
+      const s = e.target.closest('[data-step]');
+      if (s) { const d = Number(s.dataset.step); go(page + d, d); }
     });
-    render();
+
+    document.addEventListener('keydown', e => {
+      if (!open || !desk.matches(':hover, :focus-within')) return;
+      if (e.key === 'ArrowRight') go(page + 1, 1);
+      if (e.key === 'ArrowLeft') go(page - 1, -1);
+    });
+
+    let x0 = null;
+    desk.addEventListener('touchstart', e => { if (open && e.target.closest('.sheet')) x0 = e.touches[0].clientX; }, { passive: true });
+    desk.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) go(page + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
+
+    renderDesk();
   }
 }
 
