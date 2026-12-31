@@ -188,20 +188,20 @@ const CASES = [
 
 // Clip wall: real story screenshots. x/y in % of the hero, w in vw, r in degrees.
 const CLIPS = [
-  { img: 'story-search-bi.jpg', outlet: 'Business Insider', note: 'Search.com · 96 stories', url: 'https://www.businessinsider.com/chrome-buyers-web-browser-google-antitrust-case-search-perplexity-yahoo-2025-8', x: 50, y: 7, w: 25, r: -3, z: 2 },
-  { img: 'story-streamtv-axios.jpg', outlet: 'Axios', note: 'StreamTV Show · 194 stories', url: 'https://www.axios.com/2026/06/18/fox-roku-streaming-distribution-bias', x: 74, y: 3, w: 21, r: 4, z: 1 },
-  { img: 'story-impossible-vb.jpg', outlet: 'VentureBeat', note: 'Impossible Cloud · 26 briefings', url: 'https://venturebeat.com/business/impossible-cloud-raises-7-6m-to-decentralize-cloud-services-with-web3/', x: 58, y: 44, w: 22, r: 2, z: 3 },
-  { img: 'story-streamtv-adex.jpg', outlet: 'AdExchanger', note: 'StreamTV Show · 10 journalist moderators', url: 'https://www.adexchanger.com/tv/inside-the-trade-desks-pitch-for-ventura-tv-os/', x: 80, y: 37, w: 18, r: -5, z: 2 },
-  { img: 'story-longgame-wsj.jpg', outlet: 'The Wall Street Journal', note: 'Willow · The Long Game', url: 'https://www.wsj.com/arts-culture/television/the-long-game-saurabh-netravalkar-between-two-worlds-review-an-education-in-cricket-e9977129', x: 72, y: 68, w: 21, r: -2, z: 2 },
-  { img: 'story-longgame-forbes.jpg', outlet: 'Forbes', note: 'Willow · The Long Game', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/06/08/the-software-engineer-who-stunned-the-cricket-world-runs-on-a-different-operating-system/', x: 50, y: 72, w: 17, r: 5, z: 1 },
-  { img: 'story-search-admonsters.jpg', outlet: 'AdMonsters', note: 'Search.com · 18 interviews', url: 'https://www.admonsters.com/search-com-has-a-novel-approach-to-ai-search-pay-publishers-for-their-content/', x: 36, y: -5, w: 16, r: 6, z: 1 },
-  { img: 'story-impossible-info.jpg', outlet: 'The Information', note: 'Impossible Cloud · seed round', url: 'https://www.theinformation.com/articles/crypto-vcs-arent-celebrating-this-rally-just-yet', x: 88, y: 70, w: 15, r: 4, z: 1 },
+  { img: 'story-search-bi.jpg', outlet: 'Business Insider', note: 'Search.com · 96 stories', url: 'https://www.businessinsider.com/chrome-buyers-web-browser-google-antitrust-case-search-perplexity-yahoo-2025-8', x: 63, y: 5, w: 23, r: -3, z: 2 },
+  { img: 'story-streamtv-axios.jpg', outlet: 'Axios', note: 'StreamTV Show · 194 stories', url: 'https://www.axios.com/2026/06/18/fox-roku-streaming-distribution-bias', x: 84, y: 3, w: 18, r: 4, z: 1 },
+  { img: 'story-impossible-vb.jpg', outlet: 'VentureBeat', note: 'Impossible Cloud · 26 briefings', url: 'https://venturebeat.com/business/impossible-cloud-raises-7-6m-to-decentralize-cloud-services-with-web3/', x: 66, y: 40, w: 20, r: 2, z: 3 },
+  { img: 'story-streamtv-adex.jpg', outlet: 'AdExchanger', note: 'StreamTV Show · 10 journalist moderators', url: 'https://www.adexchanger.com/tv/inside-the-trade-desks-pitch-for-ventura-tv-os/', x: 85, y: 37, w: 17, r: -5, z: 2 },
+  { img: 'story-longgame-wsj.jpg', outlet: 'The Wall Street Journal', note: 'Willow · The Long Game', url: 'https://www.wsj.com/arts-culture/television/the-long-game-saurabh-netravalkar-between-two-worlds-review-an-education-in-cricket-e9977129', x: 70, y: 70, w: 20, r: -2, z: 2 },
+  { img: 'story-longgame-forbes.jpg', outlet: 'Forbes', note: 'Willow · The Long Game', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/06/08/the-software-engineer-who-stunned-the-cricket-world-runs-on-a-different-operating-system/', x: 47, y: 74, w: 17, r: 5, z: 1 },
+  { img: 'story-search-admonsters.jpg', outlet: 'AdMonsters', note: 'Search.com · 18 interviews', url: 'https://www.admonsters.com/search-com-has-a-novel-approach-to-ai-search-pay-publishers-for-their-content/', x: 36, y: -6, w: 15, r: 6, z: 1 },
+  { img: 'story-impossible-info.jpg', outlet: 'The Information', note: 'Impossible Cloud · seed round', url: 'https://www.theinformation.com/articles/crypto-vcs-arent-celebrating-this-rally-just-yet', x: 89, y: 71, w: 14, r: 4, z: 1 },
   { img: 'story-utah-espn.jpg', outlet: 'ESPN', note: 'Utah 360° · 522 stories', url: 'https://www.espn.com/college-sports/story/_/id/38575432/utah-utes-football-receive-trucks-nil-partnership', x: -3, y: 72, w: 17, r: -6, z: 1 },
   { img: 'story-curacao-cbs.jpg', outlet: 'CBS News Los Angeles', note: 'Curacao · 6+ TV interviews', url: 'https://www.cbsnews.com/losangeles/video/curacao-launches-free-program-to-help-residents-affected-by-immigration-sweeps/', x: 14, y: 82, w: 15, r: 4, z: 2 },
   { img: 'story-utah-usatoday.jpg', outlet: 'USA Today', note: 'Utah 360° · PRSA-LA PRISM Award', url: 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/', x: 31, y: 84, w: 14, r: -3, z: 1 },
   { img: 'story-odwalla-bevnet.jpg', outlet: 'BevNET', note: 'Odwalla · Expo West interview', url: 'https://www.bevnet.com/news/2025/expo-west-jumex-u-s-chief-talks-odwalla-revival', x: -4, y: 2, w: 15, r: 5, z: 1 },
   { img: 'story-odwalla-axios.jpg', outlet: 'Axios', note: 'Odwalla · 19 stories', url: 'https://www.axios.com/pro/retail-deals/2025/03/18/odwalla-juice-smoothie-relaunch-coca-cola-jumex', x: 15, y: -7, w: 14, r: -4, z: 1 },
-  { img: 'story-curacao-nbc.jpg', outlet: 'NBC Los Angeles', note: 'Curacao · debt relief', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084', x: 92, y: 16, w: 13, r: -8, z: 1 }
+  { img: 'story-curacao-nbc.jpg', outlet: 'NBC Los Angeles', note: 'Curacao · debt relief', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084', x: 94, y: 18, w: 12, r: -8, z: 1 }
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -305,5 +305,59 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
       render();
     });
     render();
+  }
+}
+
+// Numbers count up when they come into view
+{
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nums = document.querySelectorAll('.proof strong');
+  if (!still && 'IntersectionObserver' in window) {
+    const run = el => {
+      const target = Number(el.dataset.n);
+      const t0 = performance.now();
+      const tick = t => {
+        const k = Math.min(1, (t - t0) / 1100);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US');
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+    }), { threshold: 0.6 });
+    nums.forEach(el => {
+      const n = Number(el.textContent.replace(/[^0-9]/g, ''));
+      if (!n) return;
+      el.dataset.n = n;
+      el.textContent = '0';
+      io.observe(el);
+    });
+  }
+}
+
+// Coverage rows show a floating clipping on hover (desktop)
+{
+  const fine = window.matchMedia('(pointer: fine) and (min-width: 901px)');
+  const rows = document.querySelectorAll('.coverage-item[data-img]');
+  if (rows.length) {
+    const peek = document.createElement('div');
+    peek.className = 'peek';
+    peek.setAttribute('aria-hidden', 'true');
+    peek.innerHTML = '<img alt="">';
+    document.body.appendChild(peek);
+    const img = peek.querySelector('img');
+    rows.forEach(row => {
+      row.addEventListener('pointerenter', () => {
+        if (!fine.matches) return;
+        img.src = row.dataset.img;
+        peek.classList.add('on');
+      });
+      row.addEventListener('pointerleave', () => peek.classList.remove('on'));
+      row.addEventListener('pointermove', e => {
+        peek.style.left = `${e.clientX}px`;
+        peek.style.top = `${e.clientY}px`;
+      });
+    });
   }
 }
