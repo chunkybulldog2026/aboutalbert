@@ -29,22 +29,23 @@
 
 <main id="main">
 
-<section class="hero" id="top">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <h1>Albert Heape</h1>
-      <p class="lede">Tech PR. I get AI, ad tech, streaming and cloud companies into Business Insider, Axios, VentureBeat and AdExchanger, and in front of analysts at Forrester, Gartner and Frost &amp; Sullivan.</p>
-      <div class="hero-actions">
-        <a class="button" href="#work">See the work</a>
-        <a class="text-link" href="Albert-Heape-Resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
-        <a class="text-link" href="#contact">Contact</a>
-      </div>
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="wall" aria-label="Stories I've placed"></div>
+  <article class="release">
+    <h1>Albert Heape</h1>
+    <p class="dateline"><b>Portland, Ore.</b> —</p>
+    <p class="lede">Tech PR. I get AI, ad tech, streaming and cloud companies into Business Insider, Axios, VentureBeat and AdExchanger, and in front of analysts at Forrester, Gartner and Frost &amp; Sullivan.</p>
+    <div class="hero-actions">
+      <a class="button" href="#work">See the work</a>
+      <a class="text-link" href="Albert-Heape-Resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
+      <a class="text-link" href="#contact">Contact</a>
     </div>
-    <figure class="portrait">
-      <img src="albert-heape-headshot.jpg" alt="Albert Heape">
-      <figcaption>Portland, Oregon</figcaption>
-    </figure>
-  </div>
+    <p class="hash" aria-hidden="true">###</p>
+  </article>
+  <p class="wall-hint">Every clip here is a real story I placed. Click one to read it.</p>
+</section>
+
+<section class="proof-band" aria-label="Recent tech results">
   <div class="proof">
     <div><strong>96</strong><span>stories and 18 interviews for Search.com’s launch and $35B bid for Google Chrome</span></div>
     <div><strong>194</strong><span>stories and 10 journalist moderators for the StreamTV Show</span></div>
@@ -56,18 +57,11 @@
 <section class="section work" id="work">
   <div class="section-heading">
     <h2>Work</h2>
-    <p>Tech first, then the rest of my range. Pick a sector, then a campaign, to see the stories, interviews and results.</p>
+    <p>Tech first, then the range: a major U.S. port, a pro cricket team, a streaming network and consumer brands.</p>
   </div>
-
-  <div class="explorer">
-    <div class="explorer-index">
-      <div class="tabs" role="tablist" aria-label="Filter by sector"></div>
-      <p class="tally" aria-live="polite"></p>
-      <ol class="case-list"></ol>
-    </div>
-    <div class="explorer-stage" aria-live="polite"></div>
-  </div>
-  <noscript><p>Turn on JavaScript to browse the case studies, or see the coverage list below.</p></noscript>
+  <div class="tabs" role="group" aria-label="Filter by sector"></div>
+  <p class="tally" aria-live="polite"></p>
+  <div class="project-grid"></div>
 </section>
 
 <section class="section interviews" id="interviews">

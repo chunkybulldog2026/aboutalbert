@@ -22,7 +22,7 @@ const SECTORS = [
 
 const CASES = [
   {
-    id: 'search', sectors: ['tech'], name: 'Search.com / Ad.com', line: 'AI search launch and a $35B bid for Chrome',
+    id: 'search', sectors: ['tech'], wide: true, name: 'Search.com / Ad.com', line: 'AI search launch and a $35B bid for Chrome',
     num: '96', numLabel: 'stories', stories: 96, briefings: 18,
     title: 'Launching an AI search engine, then bidding $35 billion for Google Chrome',
     copy: 'Led media relations for the Search.com launch, which pays publishers whose content its AI answers use, and for its bid to buy Chrome during the Google antitrust case. Secured 18 interviews and briefings plus a Forrester analyst briefing.',
@@ -92,7 +92,15 @@ const CASES = [
     links: [['Light Reading', 'https://www.lightreading.com/cable-technology/techexpo-wrap-up-cable-goes-back-to-the-future']]
   },
   {
-    id: 'polb', sectors: ['public'], name: 'Port of Long Beach', line: 'CEO media program, Davos and New York',
+    id: 'reporting', sectors: ['tech'], blue: true, name: 'Reporting', line: 'Custom AI dashboards',
+    stories: 0, briefings: 0,
+    title: 'Custom real-time AI dashboards for every client',
+    copy: 'I build dashboards that update as stories publish, with AI tagging every story and drafting insights the client can use. Reporting is current every day instead of at month’s end. I also lead AI training for my agency.',
+    tiles: [], track: ['Coverage', 'Reach', 'Sentiment', 'KPI progress'],
+    metrics: [], links: []
+  },
+  {
+    id: 'polb', sectors: ['public'], wide: true, name: 'Port of Long Beach', line: 'CEO media program, Davos and New York',
     num: '71', numLabel: 'briefings', stories: 473, briefings: 71,
     title: 'Making a new port CEO a go-to voice on trade, tariffs and the economy',
     copy: 'Secured 71 media briefings for CEO Dr. Noel Hacegaba in his first year, including 10 interviews at the World Economic Forum in Davos and New York briefings with AP, Bloomberg, Reuters, The New York Times and The Wall Street Journal.',
@@ -141,28 +149,16 @@ const CASES = [
     links: [['Front Office Sports', 'https://frontofficesports.com/usa-cricket-is-on-the-cusp-of-a-historic-win-but-who-can-watch/'], ['Sports Business Journal', 'https://www.sportsbusinessjournal.com/Articles/2023/11/14/Unpacks/unpacks-willow-cricket/']]
   },
   {
-    id: 'curacao-eap', sectors: ['public', 'consumer'], name: 'Curacao: Essential Assistance', line: 'Retailer’s response to immigration raids',
-    num: '29', numLabel: 'stories', stories: 29, briefings: 6,
-    title: 'Getting a retailer’s response to immigration raids onto LA, Tucson and Las Vegas TV',
-    copy: 'Led media relations for Curacao’s free program delivering household essentials and food to families afraid to leave home during the 2025 immigration raids, with TV interviews on KCAL, KGUN 9 and KLAS.',
+    id: 'curacao', sectors: ['public', 'consumer'], name: 'Curacao', line: 'A retailer’s response to the 2025 immigration raids',
+    stories: 42, briefings: 6,
+    title: 'Getting a retailer’s response to the immigration raids onto TV in three cities',
+    copy: 'Led media relations for Curacao’s free program delivering essentials and food to families afraid to leave home, with TV interviews on KCAL, KGUN 9 and KLAS, and for its program forgiving the balances of customers affected by deportation.',
     tiles: [
       { img: 'story-curacao-cbs.jpg', outlet: 'CBS News Los Angeles', url: 'https://www.cbsnews.com/losangeles/video/curacao-launches-free-program-to-help-residents-affected-by-immigration-sweeps/' },
-      { img: 'story-curacao-kgun.jpg', outlet: 'KGUN 9', url: 'https://www.kgun9.com/news/community-inspired-journalism/northside-news/curacao-offers-free-household-essentials-to-tucson-families-in-need' }
+      { img: 'story-curacao-nbc.jpg', outlet: 'NBC Los Angeles', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084' }
     ],
-    metrics: [['29', 'stories'], ['526M', 'combined audience'], ['3.16M', 'estimated views'], ['6+', 'TV interviews']],
-    links: [['LAist', 'https://laist.com/news/curacao-is-launching-an-assistance-program-for-families-affected-by-immigration-enforcement-heres-how-to-apply'], ['KLAS 8 News Now', 'https://www.8newsnow.com/news/local-news/las-vegas-store-offers-free-essentials-for-immigrant-families/']]
-  },
-  {
-    id: 'curacao-debt', sectors: ['public', 'consumer'], name: 'Curacao: Debt relief', line: 'Balances forgiven for deported customers',
-    num: '13', numLabel: 'stories', stories: 13, briefings: 0,
-    title: 'Taking a community-impact story to English- and Spanish-language TV',
-    copy: 'Led media relations for Curacao’s program forgiving the balances of customers affected by deportation, with coverage on NBC Los Angeles, ABC7 and Telemundo 52.',
-    tiles: [
-      { img: 'story-curacao-nbc.jpg', outlet: 'NBC Los Angeles', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084' },
-      { outlet: 'Telemundo 52', headline: 'Tiendas Curacao lanza programa para cubrir deudas de clientes en deportación', url: 'https://www.telemundo52.com/noticias/local/tiendas-curacao-lanza-programa-cubrir-deudas-clientes-deportacion/' }
-    ],
-    metrics: [['13', 'stories'], ['134M', 'combined audience'], ['1.71M', 'estimated views'], ['945K', 'estimated social views']],
-    links: [['ABC7 Los Angeles', 'https://abc7.com/post/retailer-curacao-launches-program-cover-debt-customers-deported-during-immigration-raids/19002887/']]
+    metrics: [['29', 'stories on the assistance program'], ['13', 'stories on debt relief'], ['6+', 'TV interviews'], ['660M', 'combined audience']],
+    links: [['LAist', 'https://laist.com/news/curacao-is-launching-an-assistance-program-for-families-affected-by-immigration-enforcement-heres-how-to-apply'], ['KGUN 9', 'https://www.kgun9.com/news/community-inspired-journalism/northside-news/curacao-offers-free-household-essentials-to-tucson-families-in-need'], ['ABC7', 'https://abc7.com/post/retailer-curacao-launches-program-cover-debt-customers-deported-during-immigration-raids/19002887/'], ['Telemundo 52', 'https://www.telemundo52.com/noticias/local/tiendas-curacao-lanza-programa-cubrir-deudas-clientes-deportacion/']]
   },
   {
     id: 'odwalla', sectors: ['consumer'], name: 'Odwalla', line: 'Juice brand relaunch at Expo West',
@@ -190,134 +186,124 @@ const CASES = [
   }
 ];
 
+// Clip wall: real story screenshots. x/y in % of the hero, w in vw, r in degrees.
+const CLIPS = [
+  { img: 'story-search-bi.jpg', outlet: 'Business Insider', note: 'Search.com · 96 stories', url: 'https://www.businessinsider.com/chrome-buyers-web-browser-google-antitrust-case-search-perplexity-yahoo-2025-8', x: 50, y: 7, w: 25, r: -3, z: 2 },
+  { img: 'story-streamtv-axios.jpg', outlet: 'Axios', note: 'StreamTV Show · 194 stories', url: 'https://www.axios.com/2026/06/18/fox-roku-streaming-distribution-bias', x: 74, y: 3, w: 21, r: 4, z: 1 },
+  { img: 'story-impossible-vb.jpg', outlet: 'VentureBeat', note: 'Impossible Cloud · 26 briefings', url: 'https://venturebeat.com/business/impossible-cloud-raises-7-6m-to-decentralize-cloud-services-with-web3/', x: 58, y: 44, w: 22, r: 2, z: 3 },
+  { img: 'story-streamtv-adex.jpg', outlet: 'AdExchanger', note: 'StreamTV Show · 10 journalist moderators', url: 'https://www.adexchanger.com/tv/inside-the-trade-desks-pitch-for-ventura-tv-os/', x: 80, y: 37, w: 18, r: -5, z: 2 },
+  { img: 'story-longgame-wsj.jpg', outlet: 'The Wall Street Journal', note: 'Willow · The Long Game', url: 'https://www.wsj.com/arts-culture/television/the-long-game-saurabh-netravalkar-between-two-worlds-review-an-education-in-cricket-e9977129', x: 72, y: 68, w: 21, r: -2, z: 2 },
+  { img: 'story-longgame-forbes.jpg', outlet: 'Forbes', note: 'Willow · The Long Game', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/06/08/the-software-engineer-who-stunned-the-cricket-world-runs-on-a-different-operating-system/', x: 50, y: 72, w: 17, r: 5, z: 1 },
+  { img: 'story-search-admonsters.jpg', outlet: 'AdMonsters', note: 'Search.com · 18 interviews', url: 'https://www.admonsters.com/search-com-has-a-novel-approach-to-ai-search-pay-publishers-for-their-content/', x: 36, y: -5, w: 16, r: 6, z: 1 },
+  { img: 'story-impossible-info.jpg', outlet: 'The Information', note: 'Impossible Cloud · seed round', url: 'https://www.theinformation.com/articles/crypto-vcs-arent-celebrating-this-rally-just-yet', x: 88, y: 70, w: 15, r: 4, z: 1 },
+  { img: 'story-utah-espn.jpg', outlet: 'ESPN', note: 'Utah 360° · 522 stories', url: 'https://www.espn.com/college-sports/story/_/id/38575432/utah-utes-football-receive-trucks-nil-partnership', x: -3, y: 72, w: 17, r: -6, z: 1 },
+  { img: 'story-curacao-cbs.jpg', outlet: 'CBS News Los Angeles', note: 'Curacao · 6+ TV interviews', url: 'https://www.cbsnews.com/losangeles/video/curacao-launches-free-program-to-help-residents-affected-by-immigration-sweeps/', x: 14, y: 82, w: 15, r: 4, z: 2 },
+  { img: 'story-utah-usatoday.jpg', outlet: 'USA Today', note: 'Utah 360° · PRSA-LA PRISM Award', url: 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/', x: 31, y: 84, w: 14, r: -3, z: 1 },
+  { img: 'story-odwalla-bevnet.jpg', outlet: 'BevNET', note: 'Odwalla · Expo West interview', url: 'https://www.bevnet.com/news/2025/expo-west-jumex-u-s-chief-talks-odwalla-revival', x: -4, y: 2, w: 15, r: 5, z: 1 },
+  { img: 'story-odwalla-axios.jpg', outlet: 'Axios', note: 'Odwalla · 19 stories', url: 'https://www.axios.com/pro/retail-deals/2025/03/18/odwalla-juice-smoothie-relaunch-coca-cola-jumex', x: 15, y: -7, w: 14, r: -4, z: 1 },
+  { img: 'story-curacao-nbc.jpg', outlet: 'NBC Los Angeles', note: 'Curacao · debt relief', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084', x: 92, y: 16, w: 13, r: -8, z: 1 }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+{
+  const wall = document.querySelector('.wall');
+  if (wall) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wall.innerHTML = CLIPS.map((c, i) => `
+      <a class="clip${still ? '' : ' drop'}" href="${esc(c.url)}" target="_blank" rel="noreferrer"
+         style="--x:${c.x}%;--y:${c.y}%;--w:${c.w}vw;--r:${c.r}deg;--d:${(i * 0.06).toFixed(2)}s;z-index:${c.z}" data-depth="${c.z}">
+        <img src="${esc(c.img)}" alt="${esc(c.outlet)} story">
+        <span class="tag"><b>${esc(c.outlet)}</b>${esc(c.note)}</span>
+      </a>`).join('');
+
+    // Gentle parallax on desktop pointers
+    const hero = document.querySelector('.hero');
+    const fine = window.matchMedia('(pointer: fine) and (min-width: 901px)');
+    let raf = 0;
+    hero?.addEventListener('pointermove', e => {
+      if (still || !fine.matches || raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = hero.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5;
+        const dy = (e.clientY - r.top) / r.height - 0.5;
+        wall.querySelectorAll('.clip').forEach(el => {
+          const d = Number(el.dataset.depth) * 6;
+          el.style.setProperty('--px', `${(-dx * d).toFixed(1)}px`);
+          el.style.setProperty('--py', `${(-dy * d).toFixed(1)}px`);
+        });
+      });
+    });
+  }
+}
+
 {
   const tabsEl = document.querySelector('.tabs');
-  const listEl = document.querySelector('.case-list');
-  const stageEl = document.querySelector('.explorer-stage');
+  const grid = document.querySelector('.project-grid');
   const tallyEl = document.querySelector('.tally');
-  if (tabsEl && listEl && stageEl) {
-    const mobile = window.matchMedia('(max-width: 900px)');
-    let sector = 'tech';
-    let activeId = null;
-
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const inSector = c => sector === 'all' || c.sectors.includes(sector);
-    const visible = () => CASES.filter(inSector);
+  if (tabsEl && grid) {
+    let sector = 'all';
     const fmt = n => n.toLocaleString('en-US');
+    const inSector = c => sector === 'all' || c.sectors.includes(sector);
 
     const tile = t => t.img
-      ? `<a class="story-tile" href="${esc(t.url)}" target="_blank" rel="noreferrer"><img src="${esc(t.img)}" alt="${esc(t.outlet)} story"><span><strong>${esc(t.outlet)}</strong><b>View story ↗</b></span></a>`
+      ? `<a class="story-tile" href="${esc(t.url)}" target="_blank" rel="noreferrer"><img src="${esc(t.img)}" alt="${esc(t.outlet)} story" loading="lazy"><span><strong>${esc(t.outlet)}</strong><b>View story ↗</b></span></a>`
       : `<a class="headline-tile" href="${esc(t.url)}" target="_blank" rel="noreferrer"><strong>${esc(t.outlet)}</strong><span>${esc(t.headline)}</span><b>${esc(t.verb || 'Read')} ↗</b></a>`;
 
-    const card = c => `
-      <article class="project-card dark">
-        <div class="card-top">
-          <p class="client">${esc(c.name)}</p>
-          <div class="stepper"><button type="button" data-step="-1" aria-label="Previous campaign">←</button><button type="button" data-step="1" aria-label="Next campaign">→</button></div>
-        </div>
-        <h3>${esc(c.title)}</h3>
-        <p class="project-copy">${esc(c.copy)}</p>
-        ${c.tiles.length ? `<div class="story-grid">${c.tiles.map(tile).join('')}</div>` : ''}
-        <div class="metric-grid">${c.metrics.map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>
-        ${(c.notes || []).map(n => `<p class="project-note">${esc(n)}</p>`).join('')}
-        ${c.links.length ? `<div class="case-links">${c.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(l)} ↗</a>`).join('')}</div>` : ''}
-      </article>`;
+    const parts = c => ({
+      head: `<p class="client">${esc(c.name)}</p><h3>${esc(c.title)}</h3><p class="project-copy">${esc(c.copy)}</p>`,
+      tiles: c.tiles.length ? `<div class="story-grid">${c.tiles.map(tile).join('')}</div>` : '',
+      track: c.track ? `<ul class="track">${c.track.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '',
+      metrics: c.metrics.length ? `<div class="metric-grid">${c.metrics.map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>` : '',
+      notes: (c.notes || []).map(n => `<p class="project-note">${esc(n)}</p>`).join(''),
+      links: c.links.length ? `<div class="case-links">${c.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(l)} ↗</a>`).join('')}</div>` : ''
+    });
 
-    function renderTabs() {
-      tabsEl.innerHTML = SECTORS.map(s => {
-        const n = s.id === 'all' ? CASES.length : CASES.filter(c => c.sectors.includes(s.id)).length;
-        return `<button class="tab" role="tab" type="button" data-sector="${s.id}" aria-selected="${s.id === sector}">${esc(s.label)}<small>${n}</small></button>`;
-      }).join('');
-    }
+    const card = (c, dark) => {
+      const p = parts(c);
+      const cls = `project-card${c.wide ? ' wide' : ''}${c.blue ? ' blue' : dark ? ' dark' : ''}`;
+      if (c.wide) return `<article class="${cls}"><div class="wide-left">${p.head}${p.notes}${p.links}</div><div class="wide-right">${p.tiles}${p.metrics}</div></article>`;
+      return `<article class="${cls}">${p.head}${p.tiles}${p.track}${p.metrics}${p.notes}${p.links}</article>`;
+    };
 
-    function renderTally() {
-      const v = visible();
+    function render() {
+      const v = CASES.filter(inSector);
+      const tech = v.filter(c => c.sectors.includes('tech'));
+      const rest = v.filter(c => !c.sectors.includes('tech'));
+      let html = '';
+      const block = list => {
+        let col = 0, row = 0;
+        list.forEach(c => {
+          if (c.wide) { html += card(c, true); row++; col = 0; return; }
+          html += card(c, (row + col) % 2 === 1);
+          col++; if (col === 2) { col = 0; row++; }
+        });
+      };
+      if (sector === 'all') {
+        block(tech);
+        if (rest.length) html += '<h3 class="group-head">Beyond tech</h3>';
+        block(rest);
+      } else block(v);
+      grid.innerHTML = html;
+
       const stories = v.reduce((a, c) => a + c.stories, 0);
       const briefings = v.reduce((a, c) => a + c.briefings, 0);
       const label = sector === 'all' ? 'campaigns' : `${SECTORS.find(s => s.id === sector).label.toLowerCase()} campaigns`;
-      tallyEl.innerHTML = `<b>${v.length}</b> ${esc(label)} · <b>${fmt(stories)}</b> stories · <b>${briefings}</b> interviews and briefings`;
-    }
-
-    function renderList() {
-      listEl.innerHTML = visible().map(c => `
-        <li data-id="${c.id}">
-          <button class="case-row" type="button" data-id="${c.id}" aria-current="${c.id === activeId}">
-            <span class="c-name">${esc(c.name)}</span>
-            <span class="c-num">${esc(c.num)}<small>${esc(c.numLabel)}</small></span>
-            <span class="c-line">${esc(c.line)}</span>
-          </button>
-        </li>`).join('');
-    }
-
-    function show(id, focusRow) {
-      activeId = id;
-      const c = CASES.find(x => x.id === id);
-      listEl.querySelectorAll('.case-row').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id)));
-      listEl.querySelectorAll('li > .project-card').forEach(el => el.remove());
-      stageEl.innerHTML = '';
-      if (mobile.matches) {
-        listEl.querySelector(`li[data-id="${id}"]`)?.insertAdjacentHTML('beforeend', card(c));
-      } else {
-        stageEl.innerHTML = `<div class="stage-inner">${card(c)}</div>`;
-      }
-      if (focusRow) listEl.querySelector(`.case-row[data-id="${id}"]`)?.focus();
-    }
-
-    function step(dir) {
-      const v = visible();
-      const i = v.findIndex(c => c.id === activeId);
-      const next = v[(i + dir + v.length) % v.length];
-      show(next.id, false);
-      if (mobile.matches) listEl.querySelector(`li[data-id="${next.id}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    }
-
-    function setSector(id) {
-      sector = id;
-      renderTabs();
-      renderTally();
-      const v = visible();
-      if (!v.some(c => c.id === activeId)) activeId = v[0].id;
-      renderList();
-      show(activeId, false);
+      tallyEl.innerHTML = `<b>${v.filter(c => c.stories || c.briefings).length}</b> ${esc(label)} · <b>${fmt(stories)}</b> stories · <b>${briefings}</b> interviews and briefings`;
+      tabsEl.innerHTML = ['all', 'tech', 'public', 'sports', 'consumer'].map(id => {
+        const s = SECTORS.find(x => x.id === id);
+        const n = CASES.filter(c => (id === 'all' || c.sectors.includes(id)) && (c.stories || c.briefings)).length;
+        return `<button class="tab" type="button" data-sector="${id}" aria-pressed="${id === sector}">${esc(s.label)}<small>${n}</small></button>`;
+      }).join('');
     }
 
     tabsEl.addEventListener('click', e => {
       const b = e.target.closest('.tab');
-      if (b) setSector(b.dataset.sector);
+      if (!b) return;
+      sector = b.dataset.sector;
+      render();
     });
-
-    listEl.addEventListener('click', e => {
-      const row = e.target.closest('.case-row');
-      if (row) {
-        if (mobile.matches && row.dataset.id === activeId && row.parentElement.querySelector('.project-card')) {
-          row.parentElement.querySelector('.project-card').remove();
-          return;
-        }
-        show(row.dataset.id, false);
-        return;
-      }
-      const s = e.target.closest('[data-step]');
-      if (s) step(Number(s.dataset.step));
-    });
-
-    stageEl.addEventListener('click', e => {
-      const s = e.target.closest('[data-step]');
-      if (s) step(Number(s.dataset.step));
-    });
-
-    listEl.addEventListener('keydown', e => {
-      if (!e.target.classList.contains('case-row')) return;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        const v = visible();
-        const i = v.findIndex(c => c.id === e.target.dataset.id);
-        const next = v[(i + (e.key === 'ArrowDown' ? 1 : -1) + v.length) % v.length];
-        show(next.id, true);
-      }
-    });
-
-    mobile.addEventListener('change', () => show(activeId, false));
-
-    setSector('tech');
+    render();
   }
 }
