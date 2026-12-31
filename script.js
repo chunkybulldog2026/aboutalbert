@@ -387,28 +387,43 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
   }
 }
 
-// Coverage rows show a floating clipping on hover (desktop)
+// Highlighted coverage: a wall of mastheads. Logos where we have them, set type otherwise.
+const MASTHEADS = [
+  { name: 'The Wall Street Journal', logo: 'logos/wsj.svg', ar: 301 / 28, h: 30, head: 'The Long Game review: an education in cricket', client: 'Willow', url: 'https://www.wsj.com/arts-culture/television/the-long-game-saurabh-netravalkar-between-two-worlds-review-an-education-in-cricket-e9977129' },
+  { name: 'Bloomberg', size: 3.4, head: 'Port of Long Beach had record year in 2025 despite trade turmoil', client: 'Port of Long Beach', url: 'https://www.bloomberg.com/news/articles/2026-01-15/port-of-long-beach-had-record-year-in-2025-despite-trade-turmoil' },
+  { name: 'VentureBeat', size: 1.6, head: 'Impossible Cloud raises $7.6M to decentralize cloud services', client: 'Impossible Cloud', url: 'https://venturebeat.com/business/impossible-cloud-raises-7-6m-to-decentralize-cloud-services-with-web3/' },
+  { name: 'Reuters', logo: 'logos/reuters.svg', ar: 950 / 260.2, h: 62, head: 'Netravalkar juggles tech job while chasing Olympic dream', client: 'Willow', url: 'https://www.reuters.com/sports/cricket/netravalkar-juggles-tech-job-while-chasing-olympic-dream-2026-06-08/' },
+  { name: 'Business Insider', size: 2.3, head: 'Who might buy Chrome if Google had to sell it', client: 'Search.com', url: 'https://www.businessinsider.com/chrome-buyers-web-browser-google-antitrust-case-search-perplexity-yahoo-2025-8' },
+  { name: 'CBS News Los Angeles', logo: 'logos/cbs.svg', ar: 1, h: 34, label: 'CBS News LA', head: 'Curacao launches free program for residents affected by immigration sweeps', client: 'Curacao', url: 'https://www.cbsnews.com/losangeles/video/curacao-launches-free-program-to-help-residents-affected-by-immigration-sweeps/' },
+  { name: 'Forbes', logo: 'logos/forbes.svg', ar: 200 / 54, h: 62, head: 'The most valuable skill in American cricket has nothing to do with cricket', client: 'Texas Super Kings', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/' },
+  { name: 'Semafor', size: 1.6, head: 'Why the Port of Long Beach is betting that US imports will continue to grow', client: 'Port of Long Beach', url: 'https://www.semafor.com/article/02/20/2026/why-the-port-of-long-beach-is-betting-that-us-imports-will-continue-to-grow' },
+  { name: 'CNBC', size: 3.2, head: 'U.S. national cricket team wins upset against Pakistan in Cricket World Cup', client: 'Willow', url: 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html' },
+  { name: 'Los Angeles Times', logo: 'logos/latimes.svg', ar: 720 / 91.86, h: 32, head: 'Port of Long Beach buys downtown office tower as vacancies surge', client: 'Port of Long Beach', url: 'https://www.latimes.com/business/story/2026-08-05/port-of-long-beach-buys-downtown-office-tower-as-vacancies-surge' },
+  { name: 'Axios', size: 1.7, head: 'Odwalla returns to shelves under Grupo Jumex', client: 'Odwalla', url: 'https://www.axios.com/pro/retail-deals/2025/03/18/odwalla-juice-smoothie-relaunch-coca-cola-jumex' },
+  { name: 'ESPN', logo: 'logos/espn.svg', ar: 554 / 137, h: 42, head: 'Utah football players receive trucks in NIL partnership', client: 'Utah 360°', url: 'https://www.espn.com/college-sports/story/_/id/38575432/utah-utes-football-receive-trucks-nil-partnership' },
+  { name: 'NPR Marketplace', size: 2, head: 'Ports see a tsunami of imports amid tariff uncertainty', client: 'Port of Long Beach', url: 'https://www.marketplace.org/story/2026/10/19/ports-see-tsunami-of-imports-thank-to-tariff-geopolitical-uncertainty' },
+  { name: 'Decrypt', size: 1.5, head: 'Google gets $35 billion offer for Chrome', client: 'Search.com', url: 'https://decrypt.co/335357/google-gets-35-billion-offer-chrome-ai-browser-escalates' },
+  { name: 'USA Today', size: 2.3, head: 'Utah football players receive trucks through NIL deal', client: 'Utah 360°', url: 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/' },
+  { name: 'NBC Los Angeles', logo: 'logos/nbc.svg', ar: 1, h: 34, label: 'NBC Los Angeles', head: 'Curacao program covers debt for customers affected by deportation', client: 'Curacao', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084' },
+  { name: 'Yahoo Sports', size: 1.6, head: 'The most valuable skill in American cricket, via Forbes', client: 'Texas Super Kings', url: 'https://sports.yahoo.com/articles/most-valuable-skill-american-cricket-002428085.html' },
+  { name: 'Light Reading', size: 1.5, head: 'Charter’s ad unit buys ShowSeeker', client: 'ShowSeeker', url: 'https://www.lightreading.com/video-streaming/charter-s-ad-unit-buys-showseeker' },
+  { name: 'Telemundo 52', size: 1.5, head: 'Tiendas Curacao lanza programa para cubrir deudas de clientes', client: 'Curacao', url: 'https://www.telemundo52.com/noticias/local/tiendas-curacao-lanza-programa-cubrir-deudas-clientes-deportacion/' },
+  { name: 'ABC7', size: 1.7, head: 'Retailer Curacao launches program to cover debt of deported customers', client: 'Curacao', url: 'https://abc7.com/post/retailer-curacao-launches-program-cover-debt-customers-deported-during-immigration-raids/19002887/' }
+];
+
 {
-  const fine = window.matchMedia('(pointer: fine) and (min-width: 901px)');
-  const rows = document.querySelectorAll('.coverage-item[data-img]');
-  if (rows.length) {
-    const peek = document.createElement('div');
-    peek.className = 'peek';
-    peek.setAttribute('aria-hidden', 'true');
-    peek.innerHTML = '<img alt="">';
-    document.body.appendChild(peek);
-    const img = peek.querySelector('img');
-    rows.forEach(row => {
-      row.addEventListener('pointerenter', () => {
-        if (!fine.matches) return;
-        img.src = row.dataset.img;
-        peek.classList.add('on');
-      });
-      row.addEventListener('pointerleave', () => peek.classList.remove('on'));
-      row.addEventListener('pointermove', e => {
-        peek.style.left = `${e.clientX}px`;
-        peek.style.top = `${e.clientY}px`;
-      });
-    });
+  const wall = document.querySelector('.mastheads');
+  if (wall) {
+    const tilts = [-3, 2, -1.5, 3, -2, 1, -2.5, 2.5, -1, 1.5];
+    const lifts = [0, -10, 8, -4, 12, -8, 4, -12, 6, -2];
+    wall.innerHTML = MASTHEADS.map((m, i) => {
+      const mark = m.logo
+        ? `<span class="mark" style="--src:url('${esc(m.logo)}');width:calc(${(m.h * m.ar).toFixed(0)}px * var(--k));height:calc(${m.h}px * var(--k))" aria-hidden="true"></span>${m.label ? `<span class="mark-label">${esc(m.label)}</span>` : ''}`
+        : `<span class="type" style="font-size:calc(${m.size}rem * var(--k))">${esc(m.name)}</span>`;
+      return `<a class="mast" href="${esc(m.url)}" target="_blank" rel="noreferrer" style="--r:${tilts[i % tilts.length]}deg;--y:${lifts[i % lifts.length]}px" aria-label="${esc(m.name)}: ${esc(m.head)}">
+        ${mark}
+        <span class="tip"><b>${esc(m.client)}</b>${esc(m.head)}<i>Read ↗</i></span>
+      </a>`;
+    }).join('');
   }
 }
