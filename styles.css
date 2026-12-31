@@ -204,6 +204,9 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
 /* Writing */
 .writing-showcase{display:grid;gap:1.25rem}
 .writing-feature-card{padding:clamp(1.5rem,4vw,3rem);background:var(--ink);color:var(--paper)}
+.pubs{display:flex;align-items:center;gap:.9rem;margin:0 0 1.2rem;flex-wrap:wrap}
+.pub{font:600 clamp(1.3rem,2vw,1.7rem)/1 var(--sans);letter-spacing:-.02em;padding:.45rem .7rem;border:1.5px solid currentColor}
+.pub-sep{opacity:.5}
 .writing-label{font-size:.85rem;font-weight:600;opacity:.7;margin:0 0 .8rem}
 .writing-feature-card h3{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1;letter-spacing:-.03em;margin:0 0 1rem}
 .writing-deck{font:400 clamp(1.1rem,2vw,1.4rem)/1.45 var(--serif);max-width:780px;margin:0 0 1rem}
