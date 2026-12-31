@@ -31,7 +31,7 @@ const CASES = [
       { img: 'story-search-admonsters.jpg', outlet: 'AdMonsters', url: 'https://www.admonsters.com/search-com-has-a-novel-approach-to-ai-search-pay-publishers-for-their-content/' }
     ],
     metrics: [['96', 'stories'], ['738M', 'combined audience'], ['18', 'interviews and briefings'], ['$13M+', 'advertising value equivalency']],
-    links: [['Decrypt', 'https://decrypt.co/335357/google-gets-35-billion-offer-chrome-ai-browser-escalates'], ['MediaPost', 'https://www.mediapost.com/publications/article/408176/searchcoms-35b-bid-for-google-chrome-tops-perpl.html'], ['SiliconANGLE', 'https://siliconangle.com/2025/08/06/search-com-launches-ai-platform-rewards-users-revenue-share-media/']]
+    links: [['Axios', 'https://www.axios.com/pro/all-deals/2025/09/03/pro-rata-premium-first-look'], ['Decrypt', 'https://decrypt.co/335357/google-gets-35-billion-offer-chrome-ai-browser-escalates'], ['MediaPost', 'https://www.mediapost.com/publications/article/408176/searchcoms-35b-bid-for-google-chrome-tops-perpl.html'], ['SiliconANGLE', 'https://siliconangle.com/2025/08/06/search-com-launches-ai-platform-rewards-users-revenue-share-media/'], ['Android Central', 'https://www.androidcentral.com/apps-software/new-usd35-billion-bid-for-chrome-tops-perplexity']]
   },
   {
     id: 'streamtv', sectors: ['tech'], name: 'StreamTV Show', line: 'The streaming industry’s largest event',
@@ -42,7 +42,7 @@ const CASES = [
       { img: 'story-streamtv-thr.jpg', outlet: 'The Hollywood Reporter', url: 'https://www.hollywoodreporter.com/tv/tv-features/love-island-digital-primetime-itv-studios-stream-tv-europe-1236562594/' }
     ],
     metrics: [['194', 'stories'], ['773M', 'combined audience'], ['10', 'journalist moderators'], ['134', 'stories from StreamTV Europe, six in THR']],
-    links: [['NewscastStudio', 'https://www.newscaststudio.com/2026/06/22/at-streamtv-show-a-growth-story-runs-into-its-own-math-and-measurement/']]
+    links: [['The Hollywood Reporter', 'https://www.hollywoodreporter.com/tv/tv-features/love-island-digital-primetime-itv-studios-stream-tv-europe-1236562594/'], ['NewscastStudio', 'https://www.newscaststudio.com/2026/06/22/at-streamtv-show-a-growth-story-runs-into-its-own-math-and-measurement/']]
   },
   {
     id: 'impossible', sectors: ['tech'], name: 'Impossible Cloud', line: 'Hamburg cloud-storage startup',
@@ -54,17 +54,20 @@ const CASES = [
       { img: 'story-impossible-info.jpg', outlet: 'The Information', url: 'https://www.theinformation.com/articles/crypto-vcs-arent-celebrating-this-rally-just-yet' }
     ],
     metrics: [['118', 'stories in 2023'], ['26', 'media and analyst briefings'], ['37', 'stories on the seed round'], ['$7.6M', 'seed round announced']],
-    links: [['The Block', 'https://www.theblock.co/post/216051/impossible-cloud-raises-7-million-to-decentralize-storage'], ['Tech.eu', 'https://tech.eu/2023/03/02/hamburgs-impossible-cloud-makes-it-rain-in-e7-million-seed-round/']]
+    links: [['VentureBeat', 'https://venturebeat.com/business/impossible-cloud-raises-7-6m-to-decentralize-cloud-services-with-web3/'], ['The Block', 'https://www.theblock.co/post/216051/impossible-cloud-raises-7-million-to-decentralize-storage'], ['Tech.eu', 'https://tech.eu/2023/03/02/hamburgs-impossible-cloud-makes-it-rain-in-e7-million-seed-round/'], ['Channel Futures', 'https://www.channelfutures.com/new-changing-channel-programs/impossible-cloud-unveils-first-partner-program-for-vars-msps-more'], ['Silverlinings', 'https://www.silverliningsinfo.com/multi-cloud/start-impossible-cloud-high-after-7m-seed-round']]
   },
   {
     id: 'planetcast', sectors: ['tech'], name: 'Planetcast', line: 'NAB, BroadcastAsia and IBC',
     num: '32', numLabel: 'briefings', stories: 128, briefings: 32,
     title: 'Media and analyst programs at broadcast-tech trade shows on three continents',
     copy: 'Secured briefings for the broadcast-technology company at NAB Show in Las Vegas, BroadcastAsia in Singapore and IBC in Amsterdam, with Frost & Sullivan, Caretta Research, TV Tech, Sports Video Group and StreamTV Insider. Planetcast also won an APB+ Award for sports broadcasting.',
-    tiles: [],
+    tiles: [
+      { outlet: 'Advanced Television', headline: 'Planetcast debuts new cloud-first broadcast infrastructure', url: 'https://www.advanced-television.com/2026/04/21/planetcast-debuts-new-cloud-first-broadcast-infrastructure/' },
+      { outlet: 'ProVideo Coalition', headline: 'Planetcast unveils new hybrid broadcast solution at NAB 2026', url: 'https://www.provideocoalition.com/planetcast-unveils-new-hybrid-broadcast-solution-at-nab-2026/' }
+    ],
     metrics: [['32', 'media and analyst briefings'], ['128', 'stories']],
     notes: ['Coverage in TVNewsCheck, Sports Video Group, Advanced Television, Broadband TV News and Cablefax.'],
-    links: []
+    links: [['Advanced Television', 'https://www.advanced-television.com/2026/04/21/planetcast-debuts-new-cloud-first-broadcast-infrastructure/'], ['ProVideo Coalition', 'https://www.provideocoalition.com/planetcast-unveils-new-hybrid-broadcast-solution-at-nab-2026/'], ['Sound & Video Contractor', 'https://www.svconline.com/the-wire/planetcast-showcases-next-phase-of-hybrid-broadcast-evolution-at-nab-show-2026']]
   },
   {
     id: 'viamedia', sectors: ['tech'], name: 'Viamedia and ShowSeeker', line: 'Local TV ad tech',
@@ -76,7 +79,7 @@ const CASES = [
       { outlet: 'MediaPost', headline: 'Viamedia acquires LocalFactor, strengthens local advertising', url: 'https://www.mediapost.com/publications/article/404476/viamedia-acquires-localfactor-strengthens-local-a.html' }
     ],
     metrics: [['376', 'Viamedia stories, 2024–2025'], ['31', 'industry award wins']],
-    links: [['Cablefax', 'https://www.cablefax.com/distribution/viamedia-hits-100-providers']]
+    links: [['TV Technology', 'https://www.tvtechnology.com/news/viamedia-acquires-digital-ad-company-localfactor'], ['Cablefax', 'https://www.cablefax.com/technology/next-chapter-viamedia-lines-up-leadership-after-milestone-year'], ['MediaPost', 'https://www.mediapost.com/publications/article/404476/viamedia-acquires-localfactor-strengthens-local-a.html'], ['Light Reading', 'https://www.lightreading.com/video-streaming/charter-s-ad-unit-buys-showseeker'], ['MediaVillage', 'https://www.mediavillage.com/article/spectrum-reach-acquires-showseeker-a-signal-of-media-buyings-next-phase/']]
   },
   {
     id: 'scte', sectors: ['tech'], name: 'SCTE TechExpo26', line: 'The cable industry’s technology conference',
@@ -88,7 +91,7 @@ const CASES = [
       { outlet: 'C-SPAN', headline: 'FCC Chair Brendan Carr speaks at tech conference', url: 'https://www.c-span.org/program/public-affairs-event/fcc-chair-brendan-carr-speaks-at-tech-conference/666386', verb: 'Watch' }
     ],
     metrics: [['574', 'media hits'], ['689M', 'combined reach']],
-    links: [['Light Reading', 'https://www.lightreading.com/cable-technology/techexpo-wrap-up-cable-goes-back-to-the-future']]
+    links: [['Light Reading', 'https://www.lightreading.com/cable-technology/techexpo-wrap-up-cable-goes-back-to-the-future'], ['Fierce Network', 'https://www.fierce-network.com/broadband/3-things-grabbed-our-attention-scte-tech-expo'], ['Cablefax', 'https://www.cablefax.com/associations/open-borders-scte-techexpo-widens-its-reach']]
   },
   {
     id: 'polb', sectors: ['public'], wide: true, name: 'Port of Long Beach', line: 'CEO media program, Davos and New York',
@@ -101,7 +104,7 @@ const CASES = [
     ],
     metrics: [['71', 'CEO media briefings'], ['51', 'stories from 10 Davos interviews'], ['383', 'placements from monthly economic briefings'], ['39', 'stories from one LA Times exclusive']],
     notes: ['Supply Chain Insight: pitched the Port’s monthly media briefings, where the CEO and guests from the National Retail Federation and Harbor Trucking Association explain how tariffs and trade hit businesses and shoppers. Results included an AP story in 38 outlets and an NPR Marketplace interview aired 122 times on 60 stations.'],
-    links: [['Bloomberg TV', 'https://www.bloomberg.com/news/videos/2026-01-22/port-of-long-beach-ceo-hacegaba-speaks-to-btv-at-davos-video'], ['Los Angeles Times', 'https://www.latimes.com/business/story/2026-08-05/port-of-long-beach-buys-downtown-office-tower-as-vacancies-surge'], ['NPR Marketplace', 'https://www.marketplace.org/story/2026/10/19/ports-see-tsunami-of-imports-thank-to-tariff-geopolitical-uncertainty']]
+    links: [['Bloomberg TV', 'https://www.bloomberg.com/news/videos/2026-01-22/port-of-long-beach-ceo-hacegaba-speaks-to-btv-at-davos-video'], ['CNBC', 'https://www.cnbc.com/video/2026/02/05/world-economic-growth-forecasts-dont-match-global-shipping-reality-maritime-expert.html'], ['Los Angeles Times', 'https://www.latimes.com/business/story/2026-08-05/port-of-long-beach-buys-downtown-office-tower-as-vacancies-surge'], ['NPR Marketplace', 'https://www.marketplace.org/story/2026/10/19/ports-see-tsunami-of-imports-thank-to-tariff-geopolitical-uncertainty'], ['CBS LA', 'https://www.cbsnews.com/losangeles/video/the-port-of-long-beach-ceo-discusses-record-cargo-numbers/']]
   },
   {
     id: 'tsk', sectors: ['sports'], name: 'Texas Super Kings', line: 'Major League Cricket season campaign',
@@ -113,7 +116,7 @@ const CASES = [
       { outlet: 'Yahoo Sports', headline: 'The Forbes feature, republished for Yahoo Sports readers', url: 'https://sports.yahoo.com/articles/most-valuable-skill-american-cricket-002428085.html' }
     ],
     metrics: [['1,100+', 'earned placements'], ['8.68B', 'total reach'], ['$80.2M', 'advertising value equivalency'], ['57', 'Dallas–Fort Worth TV segments']],
-    links: []
+    links: [['Forbes', 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/'], ['Yahoo Sports', 'https://sports.yahoo.com/articles/most-valuable-skill-american-cricket-002428085.html']]
   },
   {
     id: 'longgame', sectors: ['sports'], name: 'Willow: The Long Game', line: 'Cricket documentary',
@@ -125,7 +128,7 @@ const CASES = [
       { img: 'story-longgame-forbes.jpg', outlet: 'Forbes', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/06/08/the-software-engineer-who-stunned-the-cricket-world-runs-on-a-different-operating-system/' }
     ],
     metrics: [['30', 'stories'], ['691M', 'combined audience'], ['5.04M', 'estimated views']],
-    links: [['Reuters', 'https://www.reuters.com/sports/cricket/netravalkar-juggles-tech-job-while-chasing-olympic-dream-2026-06-08/']]
+    links: [['The Wall Street Journal', 'https://www.wsj.com/arts-culture/television/the-long-game-saurabh-netravalkar-between-two-worlds-review-an-education-in-cricket-e9977129'], ['Forbes', 'https://www.forbes.com/sites/vibhasratanjee/2026/06/08/the-software-engineer-who-stunned-the-cricket-world-runs-on-a-different-operating-system/'], ['Reuters', 'https://www.reuters.com/sports/cricket/netravalkar-juggles-tech-job-while-chasing-olympic-dream-2026-06-08/']]
   },
   {
     id: 'willow', sectors: ['sports'], name: 'Willow by Cricbuzz', line: 'T20 World Cup, FAST channel, Prime Video',
@@ -137,7 +140,7 @@ const CASES = [
       { outlet: 'New York Post', headline: 'Bowled over: YES to televise seven Major League Cricket matches', url: 'https://nypost.com/2024/06/13/media/bowled-over-yes-to-televise-seven-major-league-cricket-matches/' }
     ],
     metrics: [['259', 'stories around the 2024 T20 World Cup'], ['56', 'stories for the FAST channel and Prime Video launches']],
-    links: [['Front Office Sports', 'https://frontofficesports.com/usa-cricket-is-on-the-cusp-of-a-historic-win-but-who-can-watch/'], ['Sports Business Journal', 'https://www.sportsbusinessjournal.com/Articles/2023/11/14/Unpacks/unpacks-willow-cricket/']]
+    links: [['CNBC', 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html'], ['Front Office Sports', 'https://frontofficesports.com/usa-cricket-is-on-the-cusp-of-a-historic-win-but-who-can-watch/'], ['Sports Business Journal', 'https://www.sportsbusinessjournal.com/Articles/2023/11/14/Unpacks/unpacks-willow-cricket/'], ['Sports Illustrated', 'https://www.si.com/onsi/cricket/posts/major-league-cricket-mlc-kicks-off-on-independence-day-01j1zkbtecra'], ['Broadcast', 'https://www.broadcastnow.co.uk/broadcasting/international-round-up-willow-joins-prime-video-world-snooker-tour-restarts-']]
   },
   {
     id: 'curacao', sectors: ['public', 'consumer'], name: 'Curacao', line: 'A retailer’s response to the 2025 immigration raids',
@@ -149,7 +152,7 @@ const CASES = [
       { img: 'story-curacao-nbc.jpg', outlet: 'NBC Los Angeles', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084' }
     ],
     metrics: [['29', 'stories on the assistance program'], ['13', 'stories on debt relief'], ['6+', 'TV interviews'], ['660M', 'combined audience']],
-    links: [['LAist', 'https://laist.com/news/curacao-is-launching-an-assistance-program-for-families-affected-by-immigration-enforcement-heres-how-to-apply'], ['KGUN 9', 'https://www.kgun9.com/news/community-inspired-journalism/northside-news/curacao-offers-free-household-essentials-to-tucson-families-in-need'], ['ABC7', 'https://abc7.com/post/retailer-curacao-launches-program-cover-debt-customers-deported-during-immigration-raids/19002887/'], ['Telemundo 52', 'https://www.telemundo52.com/noticias/local/tiendas-curacao-lanza-programa-cubrir-deudas-clientes-deportacion/']]
+    links: [['CBS News LA', 'https://www.cbsnews.com/losangeles/video/curacao-launches-free-program-to-help-residents-affected-by-immigration-sweeps/'], ['LAist', 'https://laist.com/news/curacao-is-launching-an-assistance-program-for-families-affected-by-immigration-enforcement-heres-how-to-apply'], ['ABC7', 'https://abc7.com/post/retailer-curacao-launches-program-cover-debt-customers-deported-during-immigration-raids/19002887/'], ['Telemundo 52', 'https://www.telemundo52.com/noticias/local/tiendas-curacao-lanza-programa-cubrir-deudas-clientes-deportacion/'], ['KGUN 9', 'https://www.kgun9.com/news/community-inspired-journalism/northside-news/curacao-offers-free-household-essentials-to-tucson-families-in-need'], ['KLAS 8 News Now', 'https://www.8newsnow.com/news/local-news/las-vegas-store-offers-free-essentials-for-immigrant-families/']]
   },
   {
     id: 'odwalla', sectors: ['consumer'], name: 'Odwalla', line: 'Juice brand relaunch at Expo West',
@@ -161,7 +164,7 @@ const CASES = [
       { img: 'story-odwalla-bevnet.jpg', outlet: 'BevNET', url: 'https://www.bevnet.com/news/2025/expo-west-jumex-u-s-chief-talks-odwalla-revival' }
     ],
     metrics: [['19', 'stories'], ['138M', 'combined audience'], ['598K', 'estimated views']],
-    links: [['Food Processing', 'https://www.foodprocessing.com/podcasts/podcast/55283401/how-grupo-jumex-is-working-to-bring-back-odwalla-juices-smoothies-to-us-market']]
+    links: [['Axios', 'https://www.axios.com/pro/retail-deals/2025/03/18/odwalla-juice-smoothie-relaunch-coca-cola-jumex'], ['BevNET', 'https://www.bevnet.com/news/2025/expo-west-jumex-u-s-chief-talks-odwalla-revival'], ['Food Processing', 'https://www.foodprocessing.com/podcasts/podcast/55283401/how-grupo-jumex-is-working-to-bring-back-odwalla-juices-smoothies-to-us-market'], ['Prepared Foods', 'https://www.preparedfoods.com/articles/130324-odwalla-debuts-new-line-of-natural-juices-and-smoothies'], ['BeverageDaily', 'https://www.beveragedaily.com/Article/2025/03/10/new-beverage-launches-innovations-at-natural-products-expo-west/']]
   },
   {
     id: 'utah', sectors: ['sports'], name: 'Utah 360°', line: 'NIL app launch, PRSA-LA PRISM Award',
@@ -173,7 +176,7 @@ const CASES = [
       { img: 'story-utah-usatoday.jpg', outlet: 'USA Today', url: 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/' }
     ],
     metrics: [['522', 'stories'], ['46.58M', 'readers reached'], ['$35M+', 'earned media value']],
-    links: [['CBS Sports', 'https://www.cbssports.com/college-football/news/watch-utah-nil-collective-gifts-brand-new-dodge-ram-1500-trucks-to-all-85-scholarship-football-players/']]
+    links: [['USA Today', 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/'], ['ESPN', 'https://www.espn.com/college-sports/story/_/id/38575432/utah-utes-football-receive-trucks-nil-partnership'], ['CBS Sports', 'https://www.cbssports.com/college-football/news/watch-utah-nil-collective-gifts-brand-new-dodge-ram-1500-trucks-to-all-85-scholarship-football-players/']]
   }
 ];
 
