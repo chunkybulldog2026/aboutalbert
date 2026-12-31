@@ -37,9 +37,11 @@ const CASES = [
     id: 'streamtv', sectors: ['tech'], name: 'StreamTV Show', line: 'The streaming industry’s largest event',
     num: '194', numLabel: 'stories', stories: 194, briefings: 0,
     title: 'Putting 10 journalists on stage at the streaming industry’s biggest event',
-    copy: 'Led media relations for the 2026 StreamTV Show. Recruited reporters from Axios, Business Insider, CNET and Forbes as session moderators and grew media attendance 26%. StreamTV Europe in Lisbon added 134 stories, six of them in The Hollywood Reporter.',
-    tiles: [],
-    metrics: [['194', 'stories'], ['773M', 'combined audience'], ['10', 'journalist moderators'], ['63', 'media attendees, up 26%']],
+    copy: 'Led media relations for the 2026 StreamTV Show. Recruited reporters from Axios, Business Insider, CNET and Forbes as session moderators and grew media attendance 26%. For the first StreamTV Europe in Lisbon, secured The Hollywood Reporter’s Georg Szalai to moderate and attend, and he wrote six stories from the event.',
+    tiles: [
+      { img: 'story-streamtv-thr.jpg', outlet: 'The Hollywood Reporter', url: 'https://www.hollywoodreporter.com/tv/tv-features/love-island-digital-primetime-itv-studios-stream-tv-europe-1236562594/' }
+    ],
+    metrics: [['194', 'stories'], ['773M', 'combined audience'], ['10', 'journalist moderators'], ['134', 'stories from StreamTV Europe, six in THR']],
     links: [['NewscastStudio', 'https://www.newscaststudio.com/2026/06/22/at-streamtv-show-a-growth-story-runs-into-its-own-math-and-measurement/']]
   },
   {
@@ -190,7 +192,7 @@ const CLIPS = [
   { img: 'story-utah-usatoday.jpg', outlet: 'USA Today', note: 'Utah 360° · PRSA-LA PRISM Award', url: 'https://www.usatoday.com/story/sports/ncaaf/2023/10/05/utah-utes-football-players-dodge-trucks-nil-deal/71072563007/', x: 31, y: 84, w: 14, r: -3, z: 1 },
   { img: 'story-odwalla-axios.jpg', outlet: 'Axios', note: 'Odwalla · Expo West interview', url: 'https://www.axios.com/pro/retail-deals/2025/03/18/odwalla-juice-smoothie-relaunch-coca-cola-jumex', x: -5, y: 30, w: 14, r: 5, z: 1 },
   { img: 'story-tsk-forbes.jpg', outlet: 'Forbes', note: 'Texas Super Kings · 1,100+ stories', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/', x: 15, y: 2, w: 15, r: -4, z: 1 },
-  { img: 'story-curacao-nbc.jpg', outlet: 'NBC Los Angeles', note: 'Curacao · debt relief', url: 'https://www.nbclosangeles.com/news/local/curacao-program-debt-deportation-cases/3884084', x: 94, y: 18, w: 12, r: -8, z: 1 }
+  { img: 'story-streamtv-thr.jpg', outlet: 'The Hollywood Reporter', note: 'StreamTV Europe · 6 THR stories', url: 'https://www.hollywoodreporter.com/tv/tv-features/love-island-digital-primetime-itv-studios-stream-tv-europe-1236562594/', x: 86, y: 19, w: 13, r: -6, z: 1 }
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -398,6 +400,7 @@ const MASTHEADS = [
   { name: 'Forbes', logo: 'logos/forbes.svg', ar: 200 / 54, h: 62, head: 'The most valuable skill in American cricket has nothing to do with cricket', client: 'Texas Super Kings', url: 'https://www.forbes.com/sites/vibhasratanjee/2026/08/04/the-most-valuable-skill-in-american-cricket-has-nothing-to-do-with-cricket/' },
   { name: 'Semafor', logo: 'logos/semafor.png', ar: 567 / 99, h: 26, head: 'Why the Port of Long Beach is betting that US imports will continue to grow', client: 'Port of Long Beach', url: 'https://www.semafor.com/article/02/20/2026/why-the-port-of-long-beach-is-betting-that-us-imports-will-continue-to-grow' },
   { name: 'CNBC', logo: 'logos/cnbc.png', ar: 207 / 63, h: 54, head: 'Team USA upsets Pakistan in historic cricket World Cup victory', client: 'Willow', url: 'https://www.cnbc.com/video/2024/06/07/u-s-national-cricket-team-wins-upset-against-pakistan-in-cricket-world-cup.html' },
+  { name: 'The Hollywood Reporter', logo: 'logos/thr.png', ar: 488 / 120, h: 50, head: 'How ‘Love Island’ became “digital primetime” with ITV Studios enabling fans’ “daily conversation”', client: 'StreamTV Europe', url: 'https://www.hollywoodreporter.com/tv/tv-features/love-island-digital-primetime-itv-studios-stream-tv-europe-1236562594/' },
   { name: 'Los Angeles Times', logo: 'logos/latimes.svg', ar: 720 / 91.86, h: 32, head: 'Port of Long Beach buys downtown office tower as vacancies surge', client: 'Port of Long Beach', url: 'https://www.latimes.com/business/story/2026-08-05/port-of-long-beach-buys-downtown-office-tower-as-vacancies-surge' },
   { name: 'Axios', size: 1.7, head: 'Odwalla returns to shelves under Grupo Jumex', client: 'Odwalla', url: 'https://www.axios.com/pro/retail-deals/2025/03/18/odwalla-juice-smoothie-relaunch-coca-cola-jumex' },
   { name: 'ESPN', logo: 'logos/espn.svg', ar: 554 / 137, h: 42, head: 'Utah football players receive trucks in NIL partnership', client: 'Utah 360°', url: 'https://www.espn.com/college-sports/story/_/id/38575432/utah-utes-football-receive-trucks-nil-partnership' },
