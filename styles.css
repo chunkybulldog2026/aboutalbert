@@ -281,7 +281,8 @@ footer{display:flex;justify-content:space-between;padding:2rem 4vw;font-size:.85
   .section{padding:5rem 4vw}
   .section-heading,.coverage-head{flex-direction:column;align-items:start;gap:1rem}
   .interview-row{grid-template-columns:1fr;gap:.3rem}
-    .coverage-title,.coverage-type{grid-column:1}  .writing-grid,.section-grid,.recognition,.degree-grid,  .timeline-item{grid-template-columns:90px 1fr}.timeline-summary{grid-column:2}
+  .writing-grid,.section-grid,.recognition,.degree-grid{grid-template-columns:1fr}
+  .timeline-item{grid-template-columns:90px 1fr}.timeline-summary{grid-column:2}
 }
 @media(max-width:520px){
   .desk{grid-template-columns:1fr;max-width:380px;margin:0 auto;gap:3rem}
